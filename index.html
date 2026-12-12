@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ふみちゃんと中野飲みDay!</title>
+<meta name="claude:search" content="中野駅まわりで日曜の昼から飲むはしご酒の計画ページ。時間ごとの店の選択肢を横にスワイプして選べ、名物・推しポイント・金額帯・推しメニュー・食べログの点数が載っています。猫と赤ちょうちんのイラスト、スクロールで歩く猫、タップで押される肉球スタンプがある、ピンクの可愛いデザインです。昼飲みマップ、居酒屋めぐりのしおり。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff5f3,#21181b);
+--ink:light-dark(#3b2a2c,#f6e9e5);
+--sub:light-dark(#86686a,#cdb6b2);
+--pink:light-dark(#f7c3bc,#4b2e33);
+--pink2:light-dark(#fde2dd,#36262a);
+--card:light-dark(#ffffff,#2e2226);
+--red:light-dark(#de4a3f,#ff7e70);
+--line:light-dark(#f2dcd7,#47353b);
+--cocoa:light-dark(#3b2a2c,#140e10);
+--cat:light-dark(#3a2e33,#5b4b52);
+--wood:light-dark(#c98b5e,#6b4532);
+--wood2:light-dark(#b07447,#56371f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:500;overflow-x:clip;padding-bottom:72px}
+a{color:inherit}
+h1,h2,h3,h4{line-height:1.15;margin:0;font-weight:900}
+.band{padding-block:clamp(28px,5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* hero */
+.hero{background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 32 32'%3E%3Cg fill='%23ffffff' fill-opacity='.2' transform='rotate(-18 16 16) scale(.5) translate(16 16)'%3E%3Cellipse cx='16' cy='21' rx='7.5' ry='6.5'/%3E%3Cellipse cx='7' cy='13' rx='3' ry='3.8'/%3E%3Cellipse cx='12.5' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='19.5' cy='7.5' rx='3' ry='3.8'/%3E%3Cellipse cx='25' cy='13' rx='3' ry='3.8'/%3E%3C/g%3E%3C/svg%3E");padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:end}
+.date{display:inline-block;background:var(--card);color:var(--red);font-weight:700;border-radius:99px;padding:4px 14px;font-size:14px}
+h1{font-size:clamp(34px,9vw,58px);margin:14px 0 10px;letter-spacing:.01em}
+h1 span{display:inline-block}
+.lead{margin:0 0 18px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.facts li{background:var(--card);border-radius:18px;padding:10px 12px;font-size:13px;color:var(--sub)}
+.facts b{display:block;font-size:clamp(17px,4.6vw,22px);color:var(--ink);line-height:1.2}
+.hero svg.scene{display:block;width:100%;max-width:580px;height:auto;margin:0 auto}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px}.hero .txt{padding-bottom:48px}}
+
+nav.scroll{position:sticky;top:0;z-index:15;display:flex;gap:8px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:99px;background:var(--pink2);min-height:44px;display:inline-flex;align-items:center}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto}
+
+h2{font-size:clamp(26px,6vw,38px)}
+.intro{color:var(--sub);margin:6px 0 20px;max-width:40em}
+
+/* route */
+.route{list-style:none;margin:0;padding:0}
+.route li{display:grid;grid-template-columns:4.6em 34px minmax(0,1fr);gap:10px;align-items:start}
+.route .t{font-size:clamp(22px,5.4vw,30px);font-weight:900;line-height:1.1;text-align:right;padding-top:4px}
+.route .dot{position:relative;align-self:stretch;display:flex;justify-content:center}
+.route .dot::before{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--line);border-radius:2px}
+.route li:last-child .dot::before{bottom:auto;height:30px}
+.route .dot svg{position:relative;width:30px;height:30px;color:var(--red);background:var(--bg);border-radius:50%;padding:3px}
+.route .body{padding:4px 0 24px}
+.route .body a{font-size:19px;font-weight:900;text-decoration:none}
+.route .body p{margin:2px 0 0;color:var(--sub);font-size:15px}
+.ex{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;background:var(--pink2);vertical-align:2px}
+.hot{background:var(--red);color:#fff}
+
+/* slot */
+.slot:nth-of-type(even){background:var(--pink2)}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.shead .tm{display:block;color:var(--red);font-weight:900;font-size:15px;margin-bottom:4px}
+.nav2{display:flex;gap:8px}
+.nav2 button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:20px;font-weight:900;cursor:pointer}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:32px 4px 18px;margin:0 -4px;scrollbar-width:thin}
+.rail>.card{flex:0 0 min(86%,370px);scroll-snap-align:start}
+.count{font-size:13px;color:var(--sub);margin:0}
+
+/* card */
+.card{position:relative;background:var(--card);border-radius:26px;padding:0 0 16px;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--line)}
+.ear{position:absolute;z-index:0;top:-15px;width:38px;height:38px;transform:rotate(45deg);border-radius:7px 2px 7px 2px;background:var(--e1)}
+.ear.l{left:18px}.ear.r{right:18px;background:var(--e2,var(--e1))}
+.ear::after{content:"";position:absolute;inset:9px;background:#f6b1aa;border-radius:4px 1px 4px 1px}
+.b-scottish .ear{width:22px;height:22px;top:-7px;border-radius:9px 2px 9px 2px}
+.b-shiro .ear,.b-persian .ear{box-shadow:0 0 0 1px var(--line)}
+.b-amesho{--e1:#8c8c8c;--pat:repeating-radial-gradient(circle at 22% 115%,#e2e2e2 0 13px,#4d4d4d 13px 19px)}
+.b-mike{--e1:#f2a65a;--e2:#3a2e33;--pat:radial-gradient(circle at 16% 28%,#f2a65a 0 36px,transparent 37px),radial-gradient(circle at 86% 78%,#3a2e33 0 32px,transparent 33px),radial-gradient(circle at 74% 12%,#f2a65a 0 22px,transparent 23px),radial-gradient(circle at 26% 98%,#3a2e33 0 20px,transparent 21px),#fffaf6}
+.b-sabatora{--e1:#6f7378;--pat:repeating-linear-gradient(105deg,#c6c9cd 0 15px,#62666b 15px 23px)}
+.b-kuro{--e1:#2b2326;--pat:linear-gradient(135deg,#43373b,#1f191b)}
+.b-chatora{--e1:#e08a3c;--pat:repeating-linear-gradient(105deg,#f9c890 0 15px,#e08a3c 15px 23px)}
+.b-russian{--e1:#7d8aa3;--pat:linear-gradient(135deg,#b3bdd0,#76839c)}
+.b-kijitora{--e1:#6b4c34;--pat:repeating-linear-gradient(105deg,#b78d60 0 14px,#4f3726 14px 21px)}
+.b-hachiware{--e1:#2e2427;--pat:conic-gradient(from 148deg at 50% 64%,#fffaf6 0 64deg,#2e2427 64deg 360deg)}
+.b-bengal{--e1:#c98b4a;--pat:radial-gradient(circle,#5a331b 0 5px,transparent 6px) 0 0/30px 30px,radial-gradient(circle,#5a331b 0 4px,transparent 5px) 15px 15px/30px 30px,#e6b473}
+.b-siamese{--e1:#5a3b2e;--pat:radial-gradient(ellipse at 50% 50%,#f7eddf 42%,#c9a98e 72%,#5a3b2e 100%)}
+.b-scottish{--e1:#e9c08a;--pat:repeating-linear-gradient(105deg,#fde7c6 0 16px,#efc994 16px 24px)}
+.b-sabi{--e1:#3a2a24;--e2:#b5652c;--pat:radial-gradient(circle at 20% 30%,#b5652c 0 24px,transparent 25px),radial-gradient(circle at 76% 62%,#8a4a22 0 28px,transparent 29px),radial-gradient(circle at 48% 96%,#c97a3a 0 18px,transparent 19px),radial-gradient(circle at 88% 14%,#b5652c 0 15px,transparent 16px),#2f2420}
+.b-norwegian{--e1:#7a5a3e;--pat:repeating-linear-gradient(110deg,#cfac83 0 12px,#8a6646 12px 16px,#cfac83 16px 26px,#5e4430 26px 30px)}
+.b-shiro{--e1:#fffaf6;--pat:radial-gradient(circle at 50% 45%,#ffffff 30%,#f1e4e0)}
+.b-ragdoll{--e1:#6e5a4e;--pat:radial-gradient(ellipse at 50% 58%,#fbf6ef 44%,#d6c3b0 74%,#7d6656 100%)}
+.b-persian{--e1:#d4d4dc;--pat:radial-gradient(circle at 28% 30%,#fff 0 28%,transparent 29%),radial-gradient(circle at 72% 72%,#f4f4f8 0 28%,transparent 29%),linear-gradient(135deg,#e9e9f0,#c9c9d3)}
+.pic{position:relative;z-index:1;height:170px;border-radius:26px 26px 0 0;background:var(--pat,#fbd9d2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.plate{width:134px;height:134px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.plate svg{width:104px;height:auto}
+.breed{position:absolute;left:12px;bottom:10px;background:rgba(255,255,255,.92);color:#3b2a2c;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+.breed::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:50%;background:var(--e1);vertical-align:-1px;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.score{position:absolute;top:12px;left:12px;background:#fff;color:#3b2a2c;border-radius:99px;padding:3px 10px;font-weight:900;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.score i{font-style:normal;color:#f5a623;margin-right:3px}
+.score small{font-weight:700;color:#86686a;font-size:12px;margin-right:4px}
+.badge{position:absolute;top:12px;right:12px;background:var(--red);color:#fff;border-radius:99px;padding:3px 10px;font-weight:900;font-size:13px}
+.inner{padding:14px 16px 0;display:flex;flex-direction:column;flex:1}
+.top{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tag,.area{font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--pink2)}
+h3{font-size:clamp(21px,5vw,24px)}
+.catch{margin:6px 0 12px;color:var(--sub);font-size:15px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 12px}
+.meta div{background:var(--pink2);border-radius:14px;padding:8px 12px}
+.slot:nth-of-type(even) .meta div{background:var(--bg)}
+.meta dt{font-size:13px;color:var(--sub)}
+.meta dd{margin:0;font-weight:700;line-height:1.35;font-size:15px}
+.yen{display:block;color:var(--red);letter-spacing:.12em;font-size:15px}
+.yen i{font-style:normal;opacity:.22}
+.point{margin:0 0 12px;font-size:15px}
+.point b{display:block;color:var(--red);font-size:14px;margin-bottom:2px}
+h4{font-size:15px;margin-bottom:4px}
+.menu{list-style:none;margin:0 0 12px;padding:0}
+.menu li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed var(--line);align-items:baseline}
+.menu li span{flex:1}
+.menu li b{white-space:nowrap;color:var(--red);font-weight:900}
+.menu small{display:block;color:var(--sub);font-size:13px;line-height:1.4}
+.menu li.best span::before{content:"いちおし";display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.note{font-size:13px;color:var(--sub);background:var(--bg);border-radius:12px;padding:8px 12px;margin:0 0 12px}
+.slot:nth-of-type(even) .note{background:var(--pink2)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.acts a,.went{flex:1 1 auto;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:99px;font:inherit;font-weight:700;font-size:14px;text-decoration:none;padding:8px 12px;border:2px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.went[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.stamp{display:none;position:absolute;z-index:2;top:124px;right:14px;width:70px;height:70px;border:3px solid var(--red);color:var(--red);border-radius:50%;font-weight:900;font-size:15px;align-items:center;justify-content:center;transform:rotate(-14deg);background:var(--card)}
+.card.done .stamp{display:flex}
+
+/* cafe */
+.cafe{background:var(--cocoa);color:#fbeee9}
+.cafe .intro,.cafe .count{color:#e3cbc5}
+.cafe .card{color:var(--ink)}
+.cafe .nav2 button{border-color:#5a4447}
+.close{display:grid;gap:8px;margin:4px 0 8px;max-width:720px}
+.close div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.close .bar{height:24px;border-radius:99px;background:rgba(255,255,255,.1);position:relative}
+.close .bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:#f7c3bc;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#3b2a2c;font-style:normal;font-weight:700;font-size:13px}
+.close .bar::after{content:"";position:absolute;top:-4px;bottom:-4px;width:2px;background:#ffb3a8;left:var(--now)}
+.close .ax{font-size:13px;color:#e3cbc5}
+
+.skip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.skip li{background:var(--card);border-radius:16px;padding:12px 14px;border:1px solid var(--line)}
+.skip b{display:block}
+.skip span{font-size:14px;color:var(--sub)}
+.skip em{font-style:normal;color:var(--red);font-weight:700;font-size:13px}
+
+footer{background:var(--pink);font-size:14px}
+footer p{margin:0 0 6px;max-width:46em}
+
+/* walking cat */
+#walker{position:fixed;left:0;bottom:6px;z-index:20;width:66px;height:48px;pointer-events:none;will-change:transform}
+#walker svg{width:100%;height:100%;overflow:visible}
+#walker .b{display:none}
+#walker.s .a{display:none}#walker.s .b{display:inline}
+#walker.l svg{transform:scaleX(-1)}
+.ground{position:fixed;left:0;right:0;bottom:0;height:8px;background:var(--pink);z-index:19;pointer-events:none}
+
+/* paw stamp */
+.paw{position:absolute;z-index:30;width:42px;height:42px;margin:-21px 0 0 -21px;pointer-events:none;color:var(--red);opacity:.85}
+.paw svg{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:no-preference){
+.paw{animation:pop .35s cubic-bezier(.3,1.6,.5,1) both,fade .6s 1.6s forwards}
+@keyframes pop{from{transform:scale(.2) rotate(var(--r))}to{transform:scale(1) rotate(var(--r))}}
+@keyframes fade{to{opacity:0}}
+}
+@media(prefers-reduced-motion:reduce){.paw{transform:rotate(var(--r))}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="paw" viewBox="0 0 32 32"><ellipse cx="16" cy="21" rx="7.5" ry="6.5" fill="currentColor"/><ellipse cx="7" cy="13" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="12.5" cy="7.5" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="19.5" cy="7.5" rx="3" ry="3.8" fill="currentColor"/><ellipse cx="25" cy="13" rx="3" ry="3.8" fill="currentColor"/></symbol>
+</svg>
+
+<header class="band hero">
+<div class="wrap">
+<div class="txt">
+<span class="date">12月13日（日）11:15〜</span>
+<h1><span>ふみちゃんと</span><span>中野飲みDay!</span></h1>
+<p class="lead">前半は老舗で軽く、後半はクラフトビールと餃子でゆっくり。最後は甘いものとコーヒーで締める、日曜のはしご酒です。</p>
+<ul class="facts">
+<li>はしご<b>3軒</b>＋カフェ</li>
+<li>1人あたり<b>7,000円</b>カフェ別</li>
+<li>スタート<b>11:15</b></li>
+</ul>
+</div>
+<svg class="scene" viewBox="0 0 360 250" role="img" aria-label="赤ちょうちんの下、カウンターでジョッキを合わせて乾杯する2匹の猫">
+<defs>
+<linearGradient id="beer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf55"/><stop offset="1" stop-color="#ee9420"/></linearGradient>
+<linearGradient id="lan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff7b62"/><stop offset="1" stop-color="#c3302a"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#ffe2b8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe2b8" stop-opacity="0"/></radialGradient>
+<g id="lantern">
+<circle cx="0" cy="40" r="62" fill="url(#glow)"/>
+<line x1="0" y1="-8" x2="0" y2="4" stroke="#2b2020" stroke-width="3"/>
+<ellipse cx="0" cy="40" rx="28" ry="33" fill="url(#lan)"/>
+<path d="M-27 22 Q0 27 27 22 M-28 34 Q0 39 28 34 M-28 46 Q0 51 28 46 M-27 58 Q0 63 27 58" stroke="#9e2520" stroke-width="1.4" fill="none" opacity=".5"/>
+<path d="M-17 20 Q-13 11 -6 8" stroke="#ffd2c2" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
+<rect x="-15" y="2" width="30" height="8" rx="3" fill="#2b2020"/><rect x="-15" y="71" width="30" height="8" rx="3" fill="#2b2020"/>
+</g>
+<g id="mug">
+<path d="M34 10 h7 q9 0 9 11 v10 q0 11 -9 11 h-7" stroke="#e9f1f3" stroke-width="5" fill="none"/>
+<rect x="0" y="0" width="36" height="48" rx="5" fill="url(#beer)"/>
+<rect x="5" y="7" width="5" height="34" rx="2.5" fill="#fff" opacity=".45"/>
+<path d="M-2 4 q0 -11 9 -9 q4 -7 11 -4 q7 -5 13 2 q9 -1 7 11 z" fill="#fffaf2"/>
+</g>
+</defs>
+<path d="M0 22 Q180 52 360 16" stroke="var(--ink)" stroke-width="1.5" fill="none" opacity=".35"/>
+<use href="#lantern" x="48" y="40"/>
+<use href="#lantern" x="312" y="34"/>
+<text x="48" y="92" text-anchor="middle" font-size="22" font-weight="900" fill="#fff4ea" font-family="Zen Maru Gothic,sans-serif">中</text>
+<text x="312" y="86" text-anchor="middle" font-size="22" font-weight="900" fill="#fff4ea" font-family="Zen Maru Gothic,sans-serif">野</text>
+<!-- spark -->
+<path d="M180 92 v-14 M166 98 l-9 -9 M194 98 l9 -9" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<!-- left cat (dark) -->
+<path d="M70 206 C36 200 30 166 46 154 C54 149 60 156 52 162 C44 168 50 192 74 194 Z" fill="var(--cat)"/>
+<ellipse cx="108" cy="188" rx="44" ry="42" fill="var(--cat)"/>
+<ellipse cx="112" cy="192" rx="19" ry="25" fill="#fff4ef"/>
+<path d="M82 112 L78 80 Q80 74 86 78 L106 98 Z" fill="var(--cat)"/><path d="M136 112 L140 80 Q138 74 132 78 L112 98 Z" fill="var(--cat)"/>
+<path d="M85 104 L83 88 L97 98 Z" fill="#f4a7a0"/><path d="M133 104 L135 88 L121 98 Z" fill="#f4a7a0"/>
+<circle cx="109" cy="128" r="33" fill="var(--cat)"/>
+<ellipse cx="111" cy="140" rx="15" ry="11" fill="#fff4ef"/>
+<path d="M94 126 q6 -6 12 0 M114 126 q6 -6 12 0" stroke="#ffe0b0" stroke-width="3" stroke-linecap="round" fill="none"/>
+<circle cx="90" cy="138" r="5.5" fill="#f4a7a0" opacity=".6"/><circle cx="131" cy="138" r="5.5" fill="#f4a7a0" opacity=".6"/>
+<path d="M107 135 h7 l-3.5 3.5 z" fill="#e57a74"/>
+<path d="M110.5 138.5 q-3 4 -6 2 M110.5 138.5 q3 4 6 2" stroke="#7a5a5c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M80 138 l-18 -3 M80 143 l-18 3" stroke="#fff" stroke-width="1.3" opacity=".7"/>
+<!-- right cat (white with orange patch) -->
+<path d="M290 206 C324 200 330 166 314 154 C306 149 300 156 308 162 C316 168 310 192 286 194 Z" fill="#f2a65a"/>
+<ellipse cx="252" cy="188" rx="44" ry="42" fill="#fffaf6"/>
+<ellipse cx="270" cy="178" rx="22" ry="26" fill="#f2a65a" opacity=".9"/>
+<path d="M224 112 L220 80 Q222 74 228 78 L248 98 Z" fill="#f2a65a"/><path d="M278 112 L282 80 Q280 74 274 78 L254 98 Z" fill="#fffaf6"/>
+<path d="M227 104 L225 88 L239 98 Z" fill="#f4a7a0"/><path d="M275 104 L277 88 L263 98 Z" fill="#f4a7a0"/>
+<circle cx="251" cy="128" r="33" fill="#fffaf6"/>
+<path d="M226 108 Q232 96 248 96 Q240 112 230 124 Z" fill="#f2a65a"/>
+<ellipse cx="243" cy="127" rx="4" ry="5" fill="#3b2a2c"/><ellipse cx="261" cy="127" rx="4" ry="5" fill="#3b2a2c"/>
+<circle cx="244.5" cy="125" r="1.5" fill="#fff"/><circle cx="262.5" cy="125" r="1.5" fill="#fff"/>
+<circle cx="232" cy="138" r="5.5" fill="#f4a7a0" opacity=".7"/><circle cx="272" cy="138" r="5.5" fill="#f4a7a0" opacity=".7"/>
+<path d="M248.5 134 h7 l-3.5 3.5 z" fill="#e57a74"/>
+<path d="M252 137.5 q-3 4 -6 2 M252 137.5 q3 4 6 2" stroke="#7a5a5c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<path d="M281 138 l18 -3 M281 143 l18 3" stroke="#c9b1a8" stroke-width="1.3"/>
+<!-- counter -->
+<rect x="0" y="206" width="360" height="44" fill="var(--wood)"/>
+<rect x="0" y="202" width="360" height="9" rx="2" fill="var(--wood2)"/>
+<!-- mugs clinking -->
+<use href="#mug" transform="translate(140 118) rotate(14)"/>
+<use href="#mug" transform="translate(222 128) rotate(-14) scale(-1 1)"/>
+<!-- paws on mugs -->
+<ellipse cx="146" cy="170" rx="11" ry="8" fill="var(--cat)"/><ellipse cx="146" cy="171" rx="7" ry="5" fill="#fff4ef"/>
+<ellipse cx="214" cy="172" rx="11" ry="8" fill="#fffaf6"/>
+<ellipse cx="92" cy="206" rx="12" ry="6.5" fill="#fff4ef"/>
+<ellipse cx="268" cy="206" rx="12" ry="6.5" fill="#fffaf6"/>
+</svg>
+</div>
+</header>
+
+<nav class="scroll" aria-label="ページ内リンク">
+<a href="#route">ルート</a><a href="#first">1軒目</a><a href="#second">2軒目</a><a href="#third">3軒目</a><a href="#cafe">カフェ</a><a href="#skip">見送り</a>
+</nav>
+
+<section class="band" id="route">
+<div class="wrap">
+<h2>きょうのルート</h2>
+<p class="intro">1軒目だけ南口で、2軒目からカフェまでは北口側です。ビール工房は13時、やまよしは16時に開くので、その時刻に合わせています。間の時間はサンモールやブロードウェイをぶらぶら。</p>
+<ol class="route" id="routeList"></ol>
+</div>
+</section>
+
+<main id="slots"></main>
+
+<section class="band" id="skip">
+<div class="wrap">
+<h2>日曜は見送り</h2>
+<p class="intro">良いお店だけど、日曜が休みだったり開店が遅かったりするお店。平日や夜に行くときの控えに。</p>
+<ul class="skip" id="skipList"></ul>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<p>営業時間と値段は、食べログ・ぐるなび・記事・口コミに載っていたものです（2026年11〜12月時点）。古い口コミの値段は変わっていることがあります。食べログの点数は2026年12月に見た値です。</p>
+<p>年末は営業が変わりやすいので、出発前にGoogleマップで当日の営業を確かめてください。現金も少し持っていくと安心です。</p>
+</div>
+</footer>
+
+<div class="ground" aria-hidden="true"></div>
+<div id="walker" aria-hidden="true"><svg viewBox="0 0 78 56">
+<path d="M12 26 C2 22 2 8 10 6" stroke="var(--cat)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="34" cy="30" rx="24" ry="13" fill="var(--cat)"/>
+<g class="a" stroke="var(--cat)" stroke-width="6" stroke-linecap="round"><path d="M18 36 v14"/><path d="M26 37 v13"/><path d="M44 37 v13"/><path d="M52 36 v14"/></g>
+<g class="b" stroke="var(--cat)" stroke-width="6" stroke-linecap="round"><path d="M18 36 l-5 13"/><path d="M26 37 l5 12"/><path d="M44 37 l-5 12"/><path d="M52 36 l5 13"/></g>
+<path d="M52 16 L50 2 L60 10 Z M68 16 L72 2 L62 10 Z" fill="var(--cat)"/>
+<path d="M53 13 L52 6 L57 10 Z M67 13 L69 6 L64 10 Z" fill="#f4a7a0"/>
+<circle cx="60" cy="20" r="12" fill="var(--cat)"/>
+<path d="M56 19 q2 -2 4 0 M63 19 q2 -2 4 0" stroke="#ffe0b0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<circle cx="66" cy="24" r="2.5" fill="#f4a7a0" opacity=".7"/>
+<path d="M70 24 l7 -1 M70 26 l7 1" stroke="#fff" stroke-width=".9" opacity=".7"/>
+</svg></div>
+
+<script>
+{
+const S={
+biru:{name:"中野ビール工房",tag:"じっくりビール",hot:"優先度高め",area:"北口 徒歩6分",sun:"13:00–22:00（月曜定休）",band:"3,000〜4,000円",yen:3,pic:"beer",b:"amesho",catch:"店内で醸造するクラフトビールが常時8種類以上。DIYの秘密基地みたいなビアバー",point:"前半で軽く飲んだあと、ここで腰を据えてビールを飲み比べ。ロフト席がある27席のお店で全席禁煙。日曜は13時開店なので2軒目にぴったりです。カードやPayPayも使えます。",menu:[["クラフトビール（店内醸造）","979円","サイズは店頭で確認",1],["肉盛り4種プレート","2,000円","ローストビーフ、鶏ハム、鴨のアヒージョ、生ハム。シェア向き"],["自家製ビール衣のフィッシュ&チップス","1,800円","人気メニュー"],["牛すじの自家製ビール煮込み","850円",""],["厚切り！鉄板ベーコンステーキ","1,078円",""]],note:"食べログからネット予約できます。日曜の料理のラストオーダーは21:30。値段は食べログのメニュー（2026年11月更新）",q:"中野ビール工房 中野5-53-4",url:"https://tabelog.com/tokyo/A1319/A131902/13168602/",score:"3.54"},
+yamayoshi:{name:"中野餃子 やまよし",tag:"餃子で締め",hot:"優先度高め",area:"北口 徒歩4分",sun:"16:00–22:00（不定休）",band:"2,000〜3,000円",yen:2,pic:"gyoza",b:"hachiware",catch:"月替わりの餃子が楽しみな、小さな餃子居酒屋",point:"1階はカウンター4席、2階にテーブル2卓だけの小さなお店。月替わりの餃子に、しそ餃子と肉餃子、口コミで推されているヒネドリが名物です。ビールはプレモルの「神泡」認定店。",menu:[["月替わりの餃子","店内で確認","口コミでは5月はアスパラ餃子",1],["しそ餃子・肉餃子","店内で確認","定番"],["ヒネドリ","店内で確認","口コミで推されている一品"],["ザ・プレミアム・モルツ（神泡）","店内で確認","専用グラスで出てくる"]],note:"予約不可・現金のみ。1人ワンドリンク・ワンフードが決まり（口コミ）。営業時間は2年前の掲載なので、お店のXかInstagramで当日の営業を確かめてください",q:"中野餃子 やまよし 中野5-55-9",url:"https://tabelog.com/tokyo/A1319/A131902/13208420/",score:"3.45"},
+mikawaya:{name:"三河屋",tag:"本命",area:"南口",sun:"11:15–21:00",band:"2,000円くらい",yen:2,pic:"chirashi",b:"mike",catch:"1932年創業の大衆割烹。昼から通しで飲める大箱の老舗",point:"赤羽の「まるます家」みたいな立ち位置の一軒。広い店内で昼から腰を据えて飲めます。酒場案内人が「最高の肴」と推すちらし寿司をつまみに、瓶ビールが王道です。",menu:[["ちらし寿司","980円","ちらし定食の値段（2022年の口コミ）",1],["鰻の蒲焼（並）","店内で確認","秘伝のタレ"],["特選刺身盛り合わせ","店内で確認","豊洲仕入れ"],["瓶ビール","店内で確認",""]],note:"水曜定休。住所は中野2-29-6、南口のアーケード沿い",q:"三河屋 中野2-29-6",url:"https://tabelog.com/tokyo/A1319/A131902/13006919/",score:"3.45"},
+tachizushi:{name:"立ち寿司横丁 中野サンモール",tag:"軽くつまむ",area:"北口",sun:"11:00–23:00（無休）",band:"1,500円くらい",yen:1,pic:"sushi",b:"sabatora",catch:"サンモールの立ち食い寿司。立ち席ならサワーとハイボールが半額",point:"サクッとつまんで次へ行ける、前半向きのお店。立ち席を選ぶとドリンクが半額になるので、立って飲むのがコツです。",menu:[["おまかせ握り 1.5人前","950円","2人でつまむのにちょうどいい量",1],["サワー・ハイボール","立ち席で半額","座り席だと通常価格"]],note:"",q:"立ち寿司横丁 中野サンモール",url:"https://tabelog.com/tokyo/A1319/A131902/13226640/",score:"3.43"},
+brick:{name:"NAKANOブリック",tag:"軽く1杯",area:"北口",sun:"12:00–22:30（無休）",band:"1,000円くらい",yen:1,pic:"highball",b:"kuro",catch:"1964年創業のトリスバー。名物のトリハイが1杯308円",point:"昭和のバーの空気のまま、トリスハイボールが308円。2022年に新体制で復活して、居酒屋寄りのつまみもあります。喫茶も兼ねていて、珈琲やレトロなプリンもあります。",menu:[["トリハイ","308円","名物のトリスハイボール",1],["サントリーホワイト（シングル）","220円","口コミ"],["カニクリームコロッケ","500円","人気のつまみ（口コミ）"],["あんバタートースト","715円","甘いもので締めるなら"]],note:"住所は中野5-61-3",q:"NAKANOブリック 中野5-61-3",url:"https://tabelog.com/tokyo/A1319/A131902/13006937/",score:"3.66"},
+toriyasu:{name:"鳥やす 中野店",tag:"焼き鳥でじっくり",area:"北口",sun:"12:00–21:00",band:"1,000〜1,500円",yen:1,pic:"yakitori",b:"kijitora",catch:"高田馬場で1967年に創業した焼き鳥店。1本60円から",point:"ほとんどの串が1本100円未満。約100席あるので入りやすく、塩とタレを数本ずつ頼むのが楽しいお店です。中野生まれのハイボール「ナカボール」もあります。",menu:[["焼き鳥（もつ・レバーなど）","1本60円〜","2024年の口コミ",1],["鳥もつ煮","308円",""],["焼き鳥丼","660円","〆に"],["ナカボール","420円","中野生まれのハイボール"]],note:"",q:"鳥やす 中野店",url:"https://tabelog.com/tokyo/A1319/A131902/13172479/",score:"3.43"},
+kandaya:{name:"大衆酒場神田屋 中野北口店",tag:"いちばん安い",area:"北口",sun:"12:00–21:30",band:"1,100〜1,500円",yen:1,pic:"bottle",b:"chatora",catch:"せんべろセットがある立ち飲み兼居酒屋",point:"1,000円ちょっとでしっかり飲める、いちばん財布にやさしいお店。赤星の大瓶もあります。",menu:[["せんべろセット","1,100〜1,210円","60分制（口コミ）",1],["赤星 大瓶","490円",""],["サッポロ黒ラベル 生","319円",""],["青唐辛子の卵炒め","385円","2026年6月の口コミ"]],note:"立ち飲みでも席料110円がかかったという口コミがあります",q:"大衆酒場神田屋 中野北口店",url:"https://tabelog.com/tokyo/A1319/A131902/13232616/",score:"3.37"},
+minmin:{name:"珉珉 中野店",tag:"ビールセット",area:"北口",sun:"11:30–22:30",band:"750〜1,200円",yen:1,pic:"gyoza",b:"siamese",catch:"大阪・千日前発祥の餃子店。ビールセット750円",point:"生ビールと焼き餃子と前菜で750円。ハイボールやサワーにも変えられます。",menu:[["ビールセット","750円","生ビール＋焼き餃子＋お通し",1],["元祖焼き餃子（7個）","410〜450円","載っている所によって値段が違う"],["ワンタン風スープ餃子（6個）","510〜550円",""]],note:"やまよしが満席だったときの、餃子の代わりに",q:"珉珉 中野店",url:"https://tabelog.com/tokyo/A1319/A131902/13012884/",score:"3.25"},
+uono:{name:"魚の四文屋",tag:"魚でゆっくり",area:"北口",sun:"12:15–23:30",band:"2,000〜3,000円",yen:3,pic:"fish",b:"russian",catch:"四文屋グループの魚専門店。舟盛りで出る刺身5点盛り1,500円",point:"漁師めし屋みたいな雰囲気でわいわい飲めるお店。刺身5点盛りを2人で分けると満足度が高いです。冬は白子ポン酢と生牡蠣も。",menu:[["刺身5点盛り","1,500円","舟盛りで出る。2,000円の盛り合わせもあり",1],["トロサバ（炙り・焼き）","約1,100円","人気の一品（口コミ）"],["生牡蠣","350円","口コミ"],["白子ポン酢","550円","冬向き（口コミ）"]],note:"ビール工房が満席だったときの代わりに",q:"魚の四文屋 中野",url:"https://tabelog.com/tokyo/A1319/A131902/13057942/",score:"3.26"},
+kogumaya:{name:"大衆酒場コグマヤ",tag:"おでん気分",area:"南口",sun:"15:00–23:00",band:"2,500円くらい",yen:2,pic:"nikomi",b:"bengal",catch:"毎日継ぎ足す煮汁で煮込む串煮込みが看板",point:"赤羽の丸健水産（おでん）の流れを続けるならここ。16席の小さなお店で全席禁煙。15時開店なので、やまよしが満席のときの代わりに。",menu:[["煮込み（肉豆腐・ミックスホルモン・大根）","500円〜","継ぎ足しの煮汁",1],["低温調理の肉刺し","店内で確認","看板の一品"]],note:"現金のみ（カード・電子マネー・QR不可）。南口徒歩2分、レンガ坂の入口",q:"大衆酒場コグマヤ 中野",url:"https://tabelog.com/tokyo/A1319/A131902/13199196/",score:"3.44"},
+sakakoshi:{name:"さかこし珈琲店",tag:"いちばん落ち着く",area:"北口 ブロードウェイ2F",sun:"11:00–18:30（水・木休み）",band:"1,000〜1,500円",yen:2,pic:"cake",b:"scottish",catch:"ソファー席と柔らかな照明の、レトロな珈琲店",point:"24席・全席禁煙で静か。中野ブロードウェイの2階なので、散策ついでに寄れます。名物はコールドコーヒーとモンブラン。",menu:[["バスクチーズケーキ","650円","口コミ",1],["ケーキセット","約1,300円","口コミ"],["ココア","780円","口コミ"],["モンブラン","店内で確認","名物"]],note:"予約不可・現金のみ",q:"さかこし珈琲店 中野5-52-15",url:"https://tabelog.com/tokyo/A1319/A131902/13015870/",score:"3.34"},
+alicence:{name:"エーライセンス",tag:"1966年創業の純喫茶",area:"北口 ブロードウェイ2F",sun:"10:30–18:30（L.O. 18:00、火・水休み）",band:"800〜1,000円",yen:1,pic:"tea",b:"sabi",catch:"50席でソファー席もある、昔ながらの純喫茶",point:"広くて全席禁煙。紅茶のノンアルが充実していて、アイスティーフロートが可愛い一杯です。",menu:[["アイスティーフロート","780円","口コミ",1],["レアチーズケーキセット","840円","口コミ"],["アイスココア","830円","口コミ"],["アイスティーパフェ","店内で確認",""]],note:"営業時間は約2年前の掲載",q:"エーライセンス 中野ブロードウェイ",url:"https://tabelog.com/tokyo/A1319/A131902/13075766/",score:"3.39"},
+muto:{name:"MUTO coffee roastery",tag:"自家焙煎",area:"南口 徒歩2〜3分",sun:"11:30–19:00（L.O. 18:00、水・木休み）",band:"1,200円くらい",yen:2,pic:"coffee",b:"norwegian",catch:"中野マルイの裏にある、ウッディな自家焙煎のお店",point:"17席・全席禁煙の小さなお店で、ハンドドリップのコーヒーをじっくり味わえます。南口なので、帰りに駅へ向かう途中で寄れます。",menu:[["ハンドドリップコーヒー","700〜800円","口コミ写真の値",1],["ガトーショコラ（ケーキセット）","＋450円","口コミ写真の値"],["焼きチーズケーキ","店内で確認","人気"]],note:"予約不可。席が少ないので満席のことも",q:"MUTO coffee roastery 中野3-34-18",url:"https://tabelog.com/tokyo/A1319/A131902/13173656/",score:"3.55"},
+gmc:{name:"グッドモーニングカフェ 中野セントラルパーク",tag:"夜まで開いている",area:"北口 徒歩5〜6分",sun:"8:30–22:00",band:"1,000〜2,000円",yen:2,pic:"coffee",b:"shiro",catch:"中野四季の森公園の前。天井が高くて広いカフェ",point:"店内80席＋テラス30席で、窓側から公園が見えます。ランチが終わるとケーキも頼めます。22時まで開いているので、時間を気にせずゆっくりできます。12月なので店内の席がおすすめ。",menu:[["ケーキ","店内で確認","ランチ後に頼める（口コミ）",1],["コーヒー","店内で確認",""],["ハウスワイン","500円","まだ飲みたい人に"]],note:"店内80席・テラス30席、全席禁煙",q:"グッドモーニングカフェ 中野セントラルパーク",url:"https://tabelog.com/tokyo/A1319/A131902/13147583/",score:"3.29"},
+nobel:{name:"ノーベル",tag:"昭和の純喫茶",area:"北口 サンモール",sun:"9:00–18:00",band:"600〜800円",yen:1,pic:"parfait",b:"ragdoll",catch:"1958年創業。食品サンプルが並ぶ入口が目印",point:"サンモール沿い、タイガープラザの2階。110席あって入りやすく、商店街の人混みから離れて落ち着けます。全席禁煙で、パフェやクリームソーダが可愛いお店です。",menu:[["コーヒーゼリーアラモード","600円","果物と生クリームたっぷり",1],["クリームソーダ","700円","定番"],["バナナパフェ","750円",""],["フルーツパフェ","800円",""]],note:"18時閉店（食べログの掲載）",q:"喫茶ノーベル 中野",url:"https://tabelog.com/tokyo/A1319/A131902/13076115/",score:"3.29"},
+coffeeroad:{name:"コーヒー ロード",tag:"パフェが豊富",area:"南口 徒歩2〜3分",sun:"8:30–18:00（毎日）",band:"600円〜",yen:1,pic:"parfait",b:"chatora",catch:"1960年ごろ開店、50席の昔ながらの喫茶店",point:"広くて居心地がよく、全席禁煙。チョコレートパフェ、コーヒーゼリーパフェ、バナナパフェ、クリームソーダと甘いものが並びます。",menu:[["チョコレートパフェ","店内で確認","口コミ",1],["コーヒーゼリーパフェ","店内で確認",""],["クリームソーダ","店内で確認",""],["アイスコーヒー","600円",""]],note:"18時閉店なので早めに",q:"コーヒーロード 中野2-25-3",url:"https://tabelog.com/tokyo/A1319/A131902/13087802/",score:"3.50"},
+dope:{name:"不純喫茶ドープ 中野店",tag:"レトロで写真映え",area:"北口 徒歩7分",sun:"12:00–21:00",band:"店内で確認",yen:0,pic:"soda",b:"persian",catch:"昭和レトロな内装が可愛い「不純喫茶」",point:"26席・全席禁煙で、ひとりでも入りやすいと評判。チョコレートパフェと青いクリームソーダが名物です。",menu:[["チョコレートパフェ","店内で確認","名物",1],["クリームソーダ（ブルーハワイ）","店内で確認","名物"]],note:"夜はバー営業で音楽が流れることも。静かに過ごすなら早めの時間に",q:"不純喫茶ドープ 中野店",url:"https://tabelog.com/tokyo/A1319/A131902/13249445/",score:"3.41"}
+};
+const SLOTS=[
+{id:"first",tm:"11:15〜 前半は軽く",h:"1軒目の選択肢",intro:"本命は南口の三河屋。気分で選べるよう、昼から開いている軽めのお店を並べました。カードは横にスワイプして見られます。",ids:["mikawaya","tachizushi","brick","kandaya"]},
+{id:"second",tm:"13:00〜 じっくりビール",h:"2軒目",intro:"ぜひ行きたい中野ビール工房へ。開店の13時に合わせて入ります。満席だったときの代わりも横に並べています。",ids:["biru","uono","toriyasu"]},
+{id:"third",tm:"16:00〜 餃子で締め",h:"3軒目",intro:"ぜひ行きたい中野餃子 やまよしへ。開店の16時に合わせて入ります。満席だったときの代わりも横に並べています。",ids:["yamayoshi","kogumaya","minmin"]},
+{id:"cafe",tm:"17:00〜 甘いものとコーヒー",h:"締めのカフェ",intro:"ノンアルと甘いもので落ち着けるお店。ぜんぶ全席禁煙です。日曜は18時台に閉まるお店が多いので、閉店時刻を見て選んでください。",ids:["sakakoshi","alicence","muto","gmc","nobel","coffeeroad","dope"],cafe:1}
+];
+const ROUTE=[["11:15","mikawaya","南口","ちらし寿司と瓶ビールで軽く乾杯"],["13:00","biru","北口","開店に合わせて入り、クラフトビールを飲み比べ"],["16:00","yamayoshi","北口","開店に合わせて、月替わりの餃子とプレモル"],["17:00〜","sakakoshi","北口","ブロードウェイ2Fで甘いものとコーヒー。18:30閉店なので、長居するならグッドモーニングカフェ（22時まで）"]];
+const CLOSE=[["さかこし珈琲店",18.5],["エーライセンス",18.5],["MUTO",19],["ノーベル",18],["コーヒー ロード",18],["不純喫茶ドープ",21],["グッドモーニングカフェ",22]];
+const SKIP=[["第二力酒蔵","日曜定休","豊洲直送の魚の老舗。月〜土の14時から"],["やきや 中野店","日曜定休","名物イカ刺しの立ち飲み。月〜土の16時から"],["もつやき 石松","日曜は営業なし","月・火・金・土の16時から"],["四文屋 中野北口店","日曜の開店時刻が未確認","やきとんと梅割り"],["トトト","予約が埋まりがち","ピザ屋。11:30から開くが予算高め。夜に予約して別日に"],["ハカタスタンダード 中野","日曜は14時から","博多系の居酒屋"],["雛家","日曜は15時から","一軒家で個室が多い居酒屋"],["酒パチパチ","日曜の営業が未確認","日本酒と海鮮。1階は立ち飲み"],["attic room NAKANO","全席喫煙可","ソファー席の隠れ家カフェ。夜23:30まで"],["絵夢","日曜は17時閉店","ブロードウェイ2Fの古い喫茶店"],["珈琲ヨシノ","日曜の営業が未確認","北口ビル4Fの静かな喫茶"]];
+
+/* food illustrations, viewBox 0 0 120 90 */
+const shadow='<ellipse cx="60" cy="82" rx="42" ry="5" fill="#000" opacity=".1"/>';
+const ART={
+beer:shadow+'<path d="M84 30 h8 q12 0 12 14 v10 q0 14 -12 14 h-8" stroke="#fff" stroke-width="7" fill="none"/><rect x="36" y="22" width="50" height="58" rx="7" fill="#f7b733"/><rect x="36" y="50" width="50" height="30" rx="7" fill="#ee9420"/><rect x="43" y="30" width="6" height="42" rx="3" fill="#fff" opacity=".5"/><circle cx="62" cy="48" r="2.5" fill="#fff" opacity=".7"/><circle cx="72" cy="60" r="2" fill="#fff" opacity=".7"/><path d="M33 26 q0 -14 12 -12 q5 -9 14 -5 q9 -7 17 2 q12 -2 10 15 z" fill="#fffaf2"/>',
+gyoza:shadow+'<ellipse cx="60" cy="72" rx="48" ry="11" fill="#fff"/><g fill="#f6d9a6" stroke="#d9a35c" stroke-width="1.5"><path d="M18 70 Q30 38 52 66 Z"/><path d="M42 68 Q58 34 76 66 Z"/><path d="M68 70 Q86 38 104 68 Z"/></g><path d="M24 60 l4 3 M30 52 l3 4 M38 54 l1 5 M48 58 l4 3 M54 49 l3 4 M62 46 l1 5 M70 52 l-1 5 M76 58 l4 2 M82 50 l3 4 M90 48 l1 5 M98 56 l-2 4" stroke="#d9a35c" stroke-width="1.5" stroke-linecap="round"/><path d="M20 70 Q60 76 102 69" stroke="#c97a2e" stroke-width="3" fill="none" opacity=".6"/>',
+chirashi:shadow+'<path d="M14 44 h92 q-4 36 -46 36 q-42 0 -46 -36 z" fill="#2b2020"/><path d="M14 44 h92 q-1 6 -3 10 h-86 q-2 -4 -3 -10 z" fill="#c3302a"/><ellipse cx="60" cy="44" rx="46" ry="10" fill="#fff8ec"/><g><ellipse cx="38" cy="40" rx="10" ry="5" fill="#ff8a65"/><ellipse cx="58" cy="38" rx="9" ry="5" fill="#e53935"/><rect x="70" y="34" width="14" height="9" rx="2" fill="#ffd54f"/><ellipse cx="88" cy="42" rx="7" ry="4" fill="#ff8a65"/><circle cx="48" cy="45" r="3" fill="#ff7043"/><circle cx="52" cy="46" r="3" fill="#ff7043"/><path d="M30 46 l8 -3 M66 46 l8 -2" stroke="#7cb342" stroke-width="3" stroke-linecap="round"/><circle cx="76" cy="46" r="3" fill="#f48fb1"/></g>',
+sushi:shadow+'<rect x="12" y="64" width="96" height="14" rx="4" fill="#a1683a"/><rect x="12" y="64" width="96" height="4" rx="2" fill="#c08552"/><g><rect x="20" y="46" width="36" height="20" rx="10" fill="#fffaf2"/><path d="M16 50 q20 -14 44 -4 q-2 8 -6 8 h-34 q-6 0 -4 -4z" fill="#ff8a65"/><path d="M24 46 l8 6 M34 44 l8 7 M44 44 l7 7" stroke="#fff" stroke-width="2" opacity=".6"/></g><g><rect x="64" y="46" width="36" height="20" rx="10" fill="#fffaf2"/><path d="M60 50 q20 -14 44 -4 q-2 8 -6 8 h-34 q-6 0 -4 -4z" fill="#d84343"/><path d="M70 47 q10 -4 22 0" stroke="#fff" stroke-width="2" fill="none" opacity=".4"/></g>',
+highball:shadow+'<path d="M38 14 h44 l-5 66 h-34 z" fill="#fff" opacity=".55"/><path d="M40 30 h40 l-4 50 h-32 z" fill="#ffd36b"/><circle cx="52" cy="62" r="2.5" fill="#fff"/><circle cx="64" cy="50" r="2" fill="#fff"/><circle cx="58" cy="70" r="2" fill="#fff"/><circle cx="68" cy="66" r="3" fill="#fff"/><rect x="46" y="34" width="12" height="12" rx="2" fill="#fff" opacity=".7" transform="rotate(12 52 40)"/><path d="M80 22 a14 14 0 0 1 -6 22 l-2 -14 z" fill="#ffe14d" stroke="#f2c200" stroke-width="2"/><path d="M38 14 h44" stroke="#fff" stroke-width="3"/>',
+yakitori:shadow+'<ellipse cx="60" cy="72" rx="50" ry="10" fill="#fff"/><path d="M8 66 L112 46" stroke="#d8b98a" stroke-width="4" stroke-linecap="round"/><path d="M14 74 L110 58" stroke="#d8b98a" stroke-width="4" stroke-linecap="round"/><g fill="#a5532e"><circle cx="30" cy="61" r="10"/><circle cx="52" cy="57" r="10" fill="#b9633a"/><circle cx="74" cy="53" r="10"/><circle cx="38" cy="69" r="9" fill="#7a3a22"/><circle cx="58" cy="66" r="9" fill="#8a4428"/><circle cx="78" cy="63" r="9" fill="#7a3a22"/></g><circle cx="27" cy="57" r="3" fill="#e08a5c"/><circle cx="49" cy="53" r="3" fill="#e08a5c"/><circle cx="71" cy="49" r="3" fill="#e08a5c"/>',
+bottle:shadow+'<path d="M50 10 h14 v18 q12 6 12 20 v30 q0 4 -4 4 h-30 q-4 0 -4 -4 v-30 q0 -14 12 -20 z" fill="#5b3a1e"/><rect x="40" y="46" width="34" height="22" rx="3" fill="#fff"/><circle cx="57" cy="57" r="8" fill="#d23f36"/><path d="M57 51 l1.8 4 4.2 .4 -3.2 2.8 1 4.2 -3.8 -2.2 -3.8 2.2 1 -4.2 -3.2 -2.8 4.2 -.4z" fill="#fff"/><rect x="49" y="8" width="16" height="6" rx="2" fill="#d4a017"/><path d="M84 52 h18 l-3 28 h-12 z" fill="#ffd36b"/><path d="M83 50 h20" stroke="#fffaf2" stroke-width="5" stroke-linecap="round"/>',
+fish:shadow+'<path d="M8 66 Q60 86 112 66 L104 76 Q60 90 16 76 Z" fill="#a1683a"/><path d="M14 62 Q60 72 106 62 L104 66 Q60 78 16 66 Z" fill="#c08552"/><g><path d="M22 58 q10 -14 22 -2 q-10 8 -22 2z" fill="#ff8a65"/><path d="M42 56 q12 -16 26 -2 q-12 10 -26 2z" fill="#d84343"/><path d="M66 56 q12 -14 24 -2 q-10 8 -24 2z" fill="#f4f1ee" stroke="#cfc4ba"/><path d="M86 58 q8 -12 18 -2 q-8 8 -18 2z" fill="#ffb199"/></g><path d="M30 44 q6 -10 12 0 M60 40 l6 -10 l6 10" stroke="#7cb342" stroke-width="3" fill="none" stroke-linecap="round"/>',
+nikomi:shadow+'<path d="M18 44 h84 q0 36 -42 36 q-42 0 -42 -36 z" fill="#3b2a2c"/><ellipse cx="60" cy="44" rx="42" ry="9" fill="#c9884a"/><rect x="34" y="36" width="16" height="12" rx="3" fill="#fff4dc"/><ellipse cx="68" cy="42" rx="10" ry="6" fill="#e7c08a"/><circle cx="84" cy="42" r="5" fill="#7a3a22"/><path d="M44 30 L52 6 M74 30 L84 8" stroke="#d8b98a" stroke-width="3" stroke-linecap="round"/><path d="M30 26 q-4 -8 2 -14 M94 24 q4 -8 -2 -14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>',
+coffee:shadow+'<ellipse cx="60" cy="76" rx="40" ry="7" fill="#fff"/><path d="M30 38 h56 v18 q0 20 -28 20 q-28 0 -28 -20 z" fill="#fff"/><path d="M86 44 q14 0 12 12 q-2 8 -14 8" stroke="#fff" stroke-width="6" fill="none"/><ellipse cx="58" cy="38" rx="28" ry="6" fill="#6b3f22"/><path d="M52 36 q6 -4 12 0 q-6 4 -12 0z" fill="#e8c9a6"/><path d="M46 26 q-4 -8 2 -14 M60 24 q-4 -8 2 -14 M74 26 q-4 -8 2 -14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>',
+cake:shadow+'<ellipse cx="60" cy="76" rx="44" ry="7" fill="#fff"/><path d="M22 70 L36 34 L98 50 L98 70 Z" fill="#e8b46a"/><path d="M22 70 L98 70 L98 74 L22 74 Z" fill="#c98a3e"/><path d="M36 34 L98 50 L94 44 Q60 26 40 28 Z" fill="#7a4520"/><path d="M28 54 L98 60" stroke="#fff4dc" stroke-width="4"/><circle cx="74" cy="34" r="7" fill="#fffaf2"/><circle cx="76" cy="27" r="5" fill="#e53935"/><path d="M76 22 q2 -6 6 -6" stroke="#5a8f2e" stroke-width="2" fill="none"/>',
+parfait:shadow+'<path d="M38 22 h44 l-10 46 h-24 z" fill="#fff" opacity=".6"/><path d="M40 30 h40 l-3 12 h-34 z" fill="#fffaf2"/><path d="M43 42 h34 l-3 12 h-28 z" fill="#f48fb1"/><path d="M46 54 h28 l-3 14 h-22 z" fill="#8d5a3b"/><rect x="54" y="68" width="12" height="8" fill="#fff" opacity=".7"/><ellipse cx="60" cy="78" rx="18" ry="4" fill="#fff" opacity=".8"/><path d="M40 28 q4 -14 20 -12 q16 -2 20 12 z" fill="#fffaf2"/><circle cx="60" cy="12" r="6" fill="#e53935"/><path d="M60 6 q2 -6 8 -6" stroke="#5a8f2e" stroke-width="2" fill="none"/><path d="M44 22 l-6 -10 M76 22 l8 -8" stroke="#ffcf55" stroke-width="5" stroke-linecap="round"/>',
+soda:shadow+'<path d="M40 30 h40 l-5 50 h-30 z" fill="#4fc3f7"/><path d="M40 30 h40 l-1 8 h-38 z" fill="#81d4fa"/><circle cx="52" cy="58" r="2.5" fill="#fff"/><circle cx="64" cy="66" r="2" fill="#fff"/><circle cx="60" cy="48" r="2" fill="#fff"/><path d="M38 32 q2 -18 22 -18 q20 0 22 18 z" fill="#fffaf2"/><circle cx="66" cy="8" r="6" fill="#e53935"/><path d="M66 2 q2 -6 8 -6" stroke="#5a8f2e" stroke-width="2" fill="none"/><path d="M74 14 L86 -4" stroke="#ff8a80" stroke-width="4" stroke-linecap="round"/>',
+tea:shadow+'<path d="M40 30 h40 l-5 50 h-30 z" fill="#d9822b"/><path d="M40 30 h40 l-1 8 h-38 z" fill="#e8a25a"/><rect x="48" y="50" width="11" height="11" rx="2" fill="#fff" opacity=".6" transform="rotate(-10 53 55)"/><path d="M38 32 q2 -18 22 -18 q20 0 22 18 z" fill="#fffaf2"/><path d="M86 30 a12 12 0 0 1 -10 18 l0 -18 z" fill="#ffe14d" stroke="#f2c200" stroke-width="2"/><path d="M70 14 L82 -4" stroke="#ff8a80" stroke-width="4" stroke-linecap="round"/>'
+};
+const BN={amesho:"アメショ柄",mike:"三毛猫柄",sabatora:"サバトラ柄",kuro:"黒猫",chatora:"茶トラ柄",russian:"ロシアンブルー",kijitora:"キジトラ柄",hachiware:"ハチワレ",bengal:"ベンガル柄",siamese:"シャム猫",scottish:"スコティッシュ",sabi:"サビ猫柄",norwegian:"ノルウェージャン",shiro:"白猫",ragdoll:"ラグドール",persian:"ペルシャ"};
+const art=k=>`<svg viewBox="0 -6 120 96" aria-hidden="true">${ART[k]||""}</svg>`;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY="fumi-nakano-went";
+let went=new Set();
+try{went=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...went]))}catch(e){}};
+const yen=n=>"¥".repeat(n)+"<i>"+"¥".repeat(4-n)+"</i>";
+const map=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const search=n=>"https://www.google.com/search?q="+encodeURIComponent(n+" 中野 食べログ");
+
+const card=id=>{const s=S[id];const on=went.has(id);return `<article class="card b-${s.b}${on?" done":""}" id="${id}">
+<span class="ear l" aria-hidden="true"></span><span class="ear r" aria-hidden="true"></span>
+<div class="pic"><span class="plate">${art(s.pic)}</span><span class="breed">${BN[s.b]}</span>${s.score?`<span class="score"><small>食べログ</small><i>★</i>${esc(s.score)}</span>`:""}${s.hot?`<span class="badge">${esc(s.hot)}</span>`:""}</div>
+<span class="stamp" aria-hidden="true">行った</span>
+<div class="inner">
+<div class="top"><span class="tag">${esc(s.tag)}</span><span class="area">${esc(s.area)}</span></div>
+<h3>${esc(s.name)}</h3>
+<p class="catch">${esc(s.catch)}</p>
+<dl class="meta"><div><dt>金額帯</dt><dd><span class="yen" aria-hidden="true">${yen(s.yen)}</span>${esc(s.band)}</dd></div><div><dt>日曜の営業</dt><dd>${esc(s.sun)}</dd></div></dl>
+<p class="point"><b>推しポイント</b>${esc(s.point)}</p>
+<h4>推しメニュー</h4>
+<ul class="menu">${s.menu.map(m=>`<li class="${m[3]?"best":""}"><span>${esc(m[0])}${m[2]?`<small>${esc(m[2])}</small>`:""}</span><b>${esc(m[1])}</b></li>`).join("")}</ul>
+${s.note?`<p class="note">${esc(s.note)}</p>`:""}
+<div class="acts">${s.url?`<a href="${s.url}dtlphotolst/" target="_blank" rel="noopener">写真を見る</a><a href="${s.url}" target="_blank" rel="noopener">食べログ</a>`:`<a href="${search(s.name)}" target="_blank" rel="noopener">食べログを探す</a>`}<a href="${map(s.q)}" target="_blank" rel="noopener">地図</a><button type="button" class="went" id="went-${id}" data-id="${id}" aria-pressed="${on}">行った</button></div>
+</div>
+</article>`};
+
+const hm=h=>Math.floor(h)+":"+(h%1?"30":"00");
+const pos=h=>((h-15)/(22-15)*100).toFixed(1)+"%";
+const closeBars=()=>`<div class="close" aria-label="日曜の閉店時刻"><div><span></span><span class="ax">15時から何時まで開いているか（線は17時）</span></div>${CLOSE.map(c=>`<div><span>${esc(c[0])}</span><span class="bar" style="--now:${pos(17)}"><i style="width:${pos(c[1])}">${hm(c[1])}</i></span></div>`).join("")}</div>`;
+
+document.getElementById("slots").innerHTML=SLOTS.map(t=>`<section class="band slot${t.cafe?" cafe":""}" id="${t.id}"><div class="wrap">
+<div class="shead"><div><span class="tm">${esc(t.tm)}</span><h2>${esc(t.h)}</h2></div>${t.ids.length>1?`<div class="nav2"><button type="button" id="prev-${t.id}" data-rail="${t.id}" data-dir="-1" aria-label="前のお店">‹</button><button type="button" id="next-${t.id}" data-rail="${t.id}" data-dir="1" aria-label="次のお店">›</button></div>`:""}</div>
+<p class="intro">${esc(t.intro)}</p>
+${t.cafe?closeBars():""}
+<div class="rail" id="rail-${t.id}" tabindex="0" aria-label="${esc(t.h)}">${t.ids.map(card).join("")}</div>
+<p class="count">${t.ids.length}軒</p>
+</div></section>`).join("");
+
+document.getElementById("routeList").innerHTML=ROUTE.map(r=>`<li><span class="t">${esc(r[0])}</span><span class="dot"><svg aria-hidden="true"><use href="#paw"/></svg></span><div class="body"><a href="#${r[1]}">${esc(S[r[1]].name)}</a><span class="ex${S[r[1]].hot?" hot":""}">${esc(S[r[1]].hot||r[2])}</span><p>${esc(r[3])}</p></div></li>`).join("");
+document.getElementById("skipList").innerHTML=SKIP.map(s=>`<li><b>${esc(s[0])}</b><em>${esc(s[1])}</em><br><span>${esc(s[2])}</span></li>`).join("");
+
+const slide=(id,dir)=>{const r=document.getElementById("rail-"+id);const c=r.querySelector(".card");r.scrollBy({left:dir*(c.offsetWidth+18),behavior:"smooth"})};
+document.addEventListener("click",e=>{
+const b=e.target.closest(".went");
+if(b){const id=b.dataset.id;const on=!went.has(id);on?went.add(id):went.delete(id);save();b.setAttribute("aria-pressed",on);document.getElementById(id).classList.toggle("done",on);return}
+const n=e.target.closest("[data-rail]");
+if(n)slide(n.dataset.rail,+n.dataset.dir);
+});
+document.addEventListener("keydown",e=>{const r=e.target.closest&&e.target.closest(".rail");if(!r)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();slide(r.id.slice(5),e.key==="ArrowRight"?1:-1)}});
+/* route links: jump to the card inside its rail */
+document.getElementById("routeList").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const c=document.getElementById(a.getAttribute("href").slice(1));if(!c)return;e.preventDefault();c.closest("section").scrollIntoView({behavior:"smooth"});const r=c.closest(".rail");r.scrollTo({left:c.offsetLeft-r.offsetLeft,behavior:"smooth"})});
+
+/* paw stamp on tap */
+document.addEventListener("pointerdown",e=>{
+if(e.button>0)return;
+const p=document.createElement("span");
+p.className="paw";
+p.style.left=e.pageX+"px";p.style.top=e.pageY+"px";
+p.style.setProperty("--r",(Math.random()*60-30).toFixed(0)+"deg");
+p.innerHTML='<svg viewBox="0 0 32 32"><use href="#paw"/></svg>';
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),2400);
+},{passive:true});
+
+/* walking cat */
+const walker=document.getElementById("walker");
+let lastY=scrollY,acc=0,ticking=false;
+const walk=()=>{
+ticking=false;
+const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+const prog=max>0?Math.min(1,Math.max(0,y/max)):0;
+walker.style.transform=`translateX(${(prog*(innerWidth-66)).toFixed(1)}px)`;
+const d=y-lastY;
+if(d){walker.classList.toggle("l",d<0);acc+=Math.abs(d);if(acc>26){acc=0;walker.classList.toggle("s")}}
+lastY=y;
+};
+addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(walk)}},{passive:true});
+addEventListener("resize",walk);
+walk();
+}
+</script>
+</body>
+</html>
