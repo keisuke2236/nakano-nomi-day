@@ -162,14 +162,13 @@ footer{background:var(--pink);font-size:14px}
 footer p{margin:0 0 6px;max-width:46em}
 
 /* walking cat */
-.walker{--wc:#fffaf6;--wo:#7a6064;position:fixed;left:0;bottom:6px;z-index:20;width:72px;height:54px;pointer-events:none;will-change:transform;transition:opacity .6s}
+.walker{position:fixed;left:0;bottom:4px;z-index:20;width:64px;height:64px;pointer-events:none;will-change:transform;transition:opacity .6s}
 .walker svg{width:100%;height:100%;overflow:visible}
-.walker .b{display:none}
-.walker.s .a{display:none}.walker.s .b{display:inline}
-.walker.l svg{transform:scaleX(-1)}
-.walker.kit{width:50px;height:38px}
-#walker{--wp:#f2a65a}
-.walker.bye,.walker.new{opacity:0}
+.walker svg{transform:scaleX(-1)}
+.walker.l svg{transform:none}
+.walker .all{transform-box:fill-box;transform-origin:50% 100%;transform:rotate(3deg);transition:transform .14s}
+.walker.s .all{transform:rotate(-3deg) translateY(-.7px)}
+
 .ground{position:fixed;left:0;right:0;bottom:0;height:8px;background:var(--pink);z-index:19;pointer-events:none}
 
 /* paw stamp */
@@ -294,27 +293,15 @@ footer p{margin:0 0 6px;max-width:46em}
 <footer class="band">
 <div class="wrap">
 <p>営業時間と値段は、食べログ・ぐるなび・記事・口コミに載っていたものです（2026年11〜12月時点）。古い口コミの値段は変わっていることがあります。食べログの点数は2026年12月に見た値です。</p>
+<p>歩く猫の絵は Microsoft の Fluent Emoji（MIT License）です。</p>
 <p>年末は営業が変わりやすいので、出発前にGoogleマップで当日の営業を確かめてください。現金も少し持っていくと安心です。</p>
 </div>
 </footer>
 
 <div class="ground" aria-hidden="true"></div>
-<div id="walker" class="walker" aria-hidden="true"><svg viewBox="0 0 80 60">
-<path d="M16 38 C4 34 3 18 12 15" stroke="var(--wo)" stroke-width="8.5" fill="none" stroke-linecap="round"/>
-<path d="M16 38 C4 34 3 18 12 15" stroke="var(--wc)" stroke-width="5" fill="none" stroke-linecap="round"/>
-<g class="a" stroke-linecap="round"><g stroke="var(--wo)" stroke-width="8.5"><path d="M20 44 v9"/><path d="M28 45 v8"/><path d="M38 45 v8"/><path d="M46 44 v9"/></g><g stroke="var(--wc)" stroke-width="5"><path d="M20 44 v9"/><path d="M28 45 v8"/><path d="M38 45 v8"/><path d="M46 44 v9"/></g></g>
-<g class="b" stroke-linecap="round"><g stroke="var(--wo)" stroke-width="8.5"><path d="M20 44 l-4 8"/><path d="M28 45 l4 7"/><path d="M38 45 l-4 7"/><path d="M46 44 l4 8"/></g><g stroke="var(--wc)" stroke-width="5"><path d="M20 44 l-4 8"/><path d="M28 45 l4 7"/><path d="M38 45 l-4 7"/><path d="M46 44 l4 8"/></g></g>
-<ellipse cx="33" cy="39" rx="19" ry="11" fill="var(--wc)" stroke="var(--wo)" stroke-width="1.8"/>
-<path d="M45 20 L43 5 Q43 3 45 4 L56 13 Z M71 20 L73 5 Q73 3 71 4 L60 13 Z" fill="var(--wc)" stroke="var(--wo)" stroke-width="1.8" stroke-linejoin="round"/>
-<path d="M46 16 L45 8 L52 13 Z M70 16 L71 8 L64 13 Z" fill="#f6b1aa"/>
-<circle cx="58" cy="27" r="15" fill="var(--wc)" stroke="var(--wo)" stroke-width="1.8"/>
-<path d="M45 21 Q49 13 58 12 Q54 20 47 27 Z" fill="var(--wp,none)"/>
-<circle cx="53" cy="27" r="2.6" fill="#3b2a2c"/><circle cx="64" cy="27" r="2.6" fill="#3b2a2c"/>
-<circle cx="53.9" cy="26" r=".9" fill="#fff"/><circle cx="64.9" cy="26" r=".9" fill="#fff"/>
-<circle cx="49" cy="32" r="2.8" fill="#f6b1aa" opacity=".8"/><circle cx="68" cy="32" r="2.8" fill="#f6b1aa" opacity=".8"/>
-<path d="M57 30.5 h3 l-1.5 1.6 z" fill="#e57a74"/>
-<path d="M58.5 32 q-1.5 2.4 -3.4 1.2 M58.5 32 q1.5 2.4 3.4 1.2" stroke="#7a5a5c" stroke-width="1" fill="none" stroke-linecap="round"/>
-</svg></div>
+<!-- Walking cat: Fluent Emoji "Cat" (Flat) by Microsoft Corporation, MIT License.
+Copyright (c) Microsoft Corporation. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, subject to including this notice. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. https://github.com/microsoft/fluentui-emoji -->
+<div id="walker" class="walker" aria-hidden="true"><svg viewBox="0 0 32 32"><g class="all"><path d="M14.9 30H17.03C17.27 30 17.45 29.77 17.39 29.55L15.5 21.6H12.5L14.41 29.62C14.47 29.84 14.67 30 14.9 30Z" fill="#D3883E"/><path d="M20.78 30H18.65C18.41 30 18.23 29.77 18.29 29.55L20.18 21.6H23.18L21.27 29.62C21.21 29.84 21.01 30 20.78 30Z" fill="#D3883E"/><path d="M21.41 3.17997C21.94 3.05997 22.5 2.98997 23.07 2.99997C26.85 3.03997 29.95 6.11997 30 9.89997C30.0274 12.0405 29.0957 13.9652 27.607 15.2689C27.8613 15.9647 28 16.7161 28 17.5V22.04C28 22.67 27.87 23.3 27.61 23.88L25.09 29.77C25.04 29.91 24.9 30 24.75 30H22.57C22.3 30 22.12 29.72 22.24 29.48L23.54 26.45C23.66 26.18 23.6 25.87 23.39 25.66L20.98 23.25C20.82 23.09 16.6812 20.7095 16.4512 20.7095L13.01 23V29.62C13.01 29.83 12.84 30 12.63 30H10.38C10.17 30 10 29.83 10 29.63V22.98L8.02618 19.002L6.02 17C3.8 17 2 15.2 2 12.98V12.76C2 12.34 2.34 12 2.76 12C3.01 12 3.23 11.82 3.28 11.57C3.66 9.62001 5.13 7.73001 7 7.30001V4.59001C7 4.21001 7.47 4.04001 7.72 4.32001L11.0304 8.00638L10.7677 8.9866L12.5395 9.99414C12.6913 10.3145 12.8026 10.6467 12.8825 11.0003L12.2374 11.9961L13.01 13.0109V13.42C13.01 13.87 13.48 14.17 13.89 13.97L14.0096 13.9119L15.0746 14.3057L15.9889 12.9492L17.0183 12.4485L17.9926 12.7606L18.9683 11.5097C19.2988 11.3698 19.6412 11.2584 19.9906 11.1758L20.9483 12.3622L21.9503 11.0154C23.8304 11.144 25.4907 12.072 26.5941 13.4621C27.4065 12.6179 27.9267 11.4908 27.99 10.25C28.14 7.37997 25.84 4.99997 23 4.99997C22.62 4.99997 22.24 5.03997 21.88 5.12997C21.47 5.21997 21.05 5.04997 20.82 4.69997C20.82 4.69497 20.8175 4.69247 20.815 4.68997C20.8125 4.68747 20.81 4.68497 20.81 4.67997C20.43 4.10997 20.74 3.32997 21.41 3.17997Z" fill="#F3AD61"/><path d="M11.76 8.83L11.02 8H10C9.45 8 9 8.45 9 9C9 9.55 9.45 10 10 10H12.5469C12.3469 9.57 12.07 9.18 11.76 8.83Z" fill="#D3883E"/><path d="M19.97 11.18C20.47 11.06 20.98 11 21.5 11C21.65 11 21.81 11.01 21.9699 11.02L21.97 14.38C21.97 14.93 21.52 15.38 20.97 15.38C20.42 15.38 19.97 14.93 19.97 14.38V11.18Z" fill="#D3883E"/><path d="M18.65 11.65L16.98 12.46V15.21C16.98 15.76 17.43 16.21 17.98 16.21C18.53 16.21 18.98 15.76 18.98 15.21V11.51C18.87 11.55 18.76 11.6 18.65 11.65Z" fill="#D3883E"/><path d="M15 17.0399C15.55 17.0399 16 16.5899 16 16.0399V12.9399L14 13.9099V16.0399C14 16.5899 14.45 17.0399 15 17.0399Z" fill="#D3883E"/><path d="M12.88 11C12.96 11.35 13 11.71 13 12.09V13H11.5C10.95 13 10.5 12.55 10.5 12C10.5 11.45 10.95 11 11.5 11H12.88Z" fill="#D3883E"/><path d="M8.72484 17.9025C8.46903 17.368 7.92358 17 7.29002 17H6.02002V18.59C6.02002 20.88 7.76002 22.76 10 22.98V20.09C10 20.09 10 20.09 10 20.09L8.72484 17.9025Z" fill="#FFDEA7"/><path d="M16.64 20.15H13V23H20.36C20.59 23 20.81 23.09 20.97 23.25L19.47 21.47C18.77 20.63 17.73 20.15 16.64 20.15Z" fill="#FFDEA7"/><path d="M6.02002 11.5871C6.02002 11.2674 6.24274 11.0199 6.51001 11.0199C6.78619 11.0199 7 11.2777 7 11.5871V12.4328C7 12.7422 6.78619 12.9897 6.51001 13C6.23383 13 6.02002 12.7422 6.02002 12.4328V11.5871Z" fill="#212121"/><path d="M3.44 12C3.68 12 3.81 12.27 3.67 12.46L2.25 14.37C2.09 13.94 2 13.47 2 12.98V12.76C2 12.34 2.34 12 2.76 12H3.44Z" fill="#212121"/></g></svg></div>
 
 <script>
 {
@@ -436,28 +423,8 @@ setTimeout(()=>p.remove(),2400);
 
 /* walking cat */
 const walker=document.getElementById("walker");
-const tpl=walker.innerHTML;
-const CATC=["#f2a65a","#e9c08a","#c6c9cd","#fffaf6","#b3bdd0","#d9b48a","#f7d9c4","#e6b473"];
-let pals=[],lastY=scrollY,acc=0,ticking=false,goLeft=false,x=0;
-const place=p=>{const px=Math.min(innerWidth-40,Math.max(0,goLeft?x+p.off:x-p.off));p.el.style.transform=`translateX(${px.toFixed(1)}px)`;p.el.classList.toggle("l",goLeft)};
-const spawn=()=>{
-const el=document.createElement("div");
-el.className="walker new"+(Math.random()<.5?" kit":"")+(Math.random()<.5?" s":"");
-el.setAttribute("aria-hidden","true");
-el.style.setProperty("--wc",CATC[Math.floor(Math.random()*CATC.length)]);
-if(Math.random()<.4)el.style.setProperty("--wp",["#f2a65a","#3b2a2c","#8c8c8c"][Math.floor(Math.random()*3)]);
-el.innerHTML=tpl;
-document.body.appendChild(el);
-const p={el,off:56+Math.random()*60+pals.length*58,life:30+Math.floor(Math.random()*50)};
-pals.push(p);place(p);
-requestAnimationFrame(()=>el.classList.remove("new"));
-};
-const step=()=>{
-walker.classList.toggle("s");
-pals.forEach(p=>{p.el.classList.toggle("s");if(--p.life===0){p.el.classList.add("bye");setTimeout(()=>p.el.remove(),700)}});
-pals=pals.filter(p=>p.life>0);
-if(pals.length<2&&Math.random()<.05)spawn();
-};
+let lastY=scrollY,acc=0,ticking=false,goLeft=false,x=0;
+const step=()=>walker.classList.toggle("s");
 /* highlight the section now on screen in the top tabs */
 const nav=document.querySelector("nav.scroll");
 const navA=[...nav.querySelectorAll("a")];
@@ -475,11 +442,10 @@ const walk=()=>{
 ticking=false;
 const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
 const prog=max>0?Math.min(1,Math.max(0,y/max)):0;
-x=prog*(innerWidth-72);
+x=prog*(innerWidth-64);
 walker.style.transform=`translateX(${x.toFixed(1)}px)`;
 const d=y-lastY;
 if(d){goLeft=d<0;walker.classList.toggle("l",goLeft);acc+=Math.abs(d);if(acc>26){acc=0;step()}}
-pals.forEach(place);
 lastY=y;
 markNav();
 };
