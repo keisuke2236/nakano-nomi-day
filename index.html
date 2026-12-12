@@ -20,7 +20,7 @@
 --red:light-dark(#de4a3f,#ff7e70);
 --line:light-dark(#f2dcd7,#47353b);
 --cocoa:light-dark(#3b2a2c,#140e10);
---cat:light-dark(#3a2e33,#5b4b52);
+--cat:light-dark(#3a2e33,#9a8b92);
 --wood:light-dark(#c98b5e,#6b4532);
 --wood2:light-dark(#b07447,#56371f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -39,14 +39,17 @@ h1,h2,h3,h4{line-height:1.15;margin:0;font-weight:900}
 h1{font-size:clamp(34px,9vw,58px);margin:14px 0 10px;letter-spacing:.01em}
 h1 span{display:inline-block}
 .lead{margin:0 0 18px;max-width:34em}
+.hero .txt{background:light-dark(rgba(255,247,245,.8),rgba(36,26,29,.82));border-radius:30px;padding:18px 18px 2px;outline:2px dashed light-dark(rgba(222,74,63,.25),rgba(255,255,255,.18));outline-offset:-9px;box-shadow:0 4px 0 light-dark(rgba(0,0,0,.06),rgba(0,0,0,.25));margin-top:2px}
+.hero .facts li{background:light-dark(#fff,#2e2226)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 20px;padding:0;list-style:none}
 .facts li{background:var(--card);border-radius:18px;padding:10px 12px;font-size:13px;color:var(--sub)}
 .facts b{display:block;font-size:clamp(17px,4.6vw,22px);color:var(--ink);line-height:1.2}
 .hero svg.scene{display:block;width:100%;max-width:580px;height:auto;margin:0 auto}
-@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px}.hero .txt{padding-bottom:48px}}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}.hero .txt{padding:28px 28px 8px;margin-bottom:24px}}
 
 nav.scroll{position:sticky;top:0;z-index:15;display:flex;gap:8px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
-nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:99px;background:var(--pink2);min-height:44px;display:inline-flex;align-items:center}
+nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 16px;border-radius:99px;background:var(--pink2);min-height:44px;display:inline-flex;align-items:center;transition:background .2s,color .2s}
+nav a.on{background:var(--red);color:#fff}
 a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .scroll{overflow-x:auto}
 
@@ -62,7 +65,7 @@ h2{font-size:clamp(26px,6vw,38px)}
 .route li:last-child .dot::before{bottom:auto;height:30px}
 .route .dot svg{position:relative;width:30px;height:30px;color:var(--red);background:var(--bg);border-radius:50%;padding:3px}
 .route .body{padding:4px 0 24px}
-.route .body a{font-size:19px;font-weight:900;text-decoration:none}
+.route .body a,.route .meet{font-size:19px;font-weight:900;text-decoration:none}
 .route .body p{margin:2px 0 0;color:var(--sub);font-size:15px}
 .ex{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;background:var(--pink2);vertical-align:2px}
 .hot{background:var(--red);color:#fff}
@@ -147,7 +150,6 @@ h4{font-size:15px;margin-bottom:4px}
 .close div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
 .close .bar{height:24px;border-radius:99px;background:rgba(255,255,255,.1);position:relative}
 .close .bar i{position:absolute;inset:0 auto 0 0;border-radius:99px;background:#f7c3bc;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;color:#3b2a2c;font-style:normal;font-weight:700;font-size:13px}
-.close .bar::after{content:"";position:absolute;top:-4px;bottom:-4px;width:2px;background:#ffb3a8;left:var(--now)}
 .close .ax{font-size:13px;color:#e3cbc5}
 
 .skip{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
@@ -160,11 +162,14 @@ footer{background:var(--pink);font-size:14px}
 footer p{margin:0 0 6px;max-width:46em}
 
 /* walking cat */
-#walker{position:fixed;left:0;bottom:6px;z-index:20;width:66px;height:48px;pointer-events:none;will-change:transform}
-#walker svg{width:100%;height:100%;overflow:visible}
-#walker .b{display:none}
-#walker.s .a{display:none}#walker.s .b{display:inline}
-#walker.l svg{transform:scaleX(-1)}
+.walker{--wc:#fffaf6;--wo:#7a6064;position:fixed;left:0;bottom:6px;z-index:20;width:72px;height:54px;pointer-events:none;will-change:transform;transition:opacity .6s}
+.walker svg{width:100%;height:100%;overflow:visible}
+.walker .b{display:none}
+.walker.s .a{display:none}.walker.s .b{display:inline}
+.walker.l svg{transform:scaleX(-1)}
+.walker.kit{width:50px;height:38px}
+#walker{--wp:#f2a65a}
+.walker.bye,.walker.new{opacity:0}
 .ground{position:fixed;left:0;right:0;bottom:0;height:8px;background:var(--pink);z-index:19;pointer-events:none}
 
 /* paw stamp */
@@ -186,13 +191,13 @@ footer p{margin:0 0 6px;max-width:46em}
 <header class="band hero">
 <div class="wrap">
 <div class="txt">
-<span class="date">12月13日（日）11:15〜</span>
+<span class="date">12月13日（日）12:00 集合</span>
 <h1><span>ふみちゃんと</span><span>中野飲みDay!</span></h1>
 <p class="lead">前半は老舗で軽く、後半はクラフトビールと餃子でゆっくり。最後は甘いものとコーヒーで締める、日曜のはしご酒です。</p>
 <ul class="facts">
 <li>はしご<b>3軒</b>＋カフェ</li>
 <li>1人あたり<b>7,000円</b>カフェ別</li>
-<li>スタート<b>11:15</b></li>
+<li>集合<b>12:00</b></li>
 </ul>
 </div>
 <svg class="scene" viewBox="0 0 360 250" role="img" aria-label="赤ちょうちんの下、カウンターでジョッキを合わせて乾杯する2匹の猫">
@@ -271,7 +276,7 @@ footer p{margin:0 0 6px;max-width:46em}
 <section class="band" id="route">
 <div class="wrap">
 <h2>きょうのルート</h2>
-<p class="intro">1軒目だけ南口で、2軒目からカフェまでは北口側です。ビール工房は13時、やまよしは16時に開くので、その時刻に合わせています。間の時間はサンモールやブロードウェイをぶらぶら。</p>
+<p class="intro">12時に集合したら、あとは時間を決めずにぶらぶら。1軒目だけ南口で、2軒目からカフェまでは北口側です。サンモールやブロードウェイを歩きながら、気が向いたら次のお店へ。</p>
 <ol class="route" id="routeList"></ol>
 </div>
 </section>
@@ -294,17 +299,21 @@ footer p{margin:0 0 6px;max-width:46em}
 </footer>
 
 <div class="ground" aria-hidden="true"></div>
-<div id="walker" aria-hidden="true"><svg viewBox="0 0 78 56">
-<path d="M12 26 C2 22 2 8 10 6" stroke="var(--cat)" stroke-width="5" fill="none" stroke-linecap="round"/>
-<ellipse cx="34" cy="30" rx="24" ry="13" fill="var(--cat)"/>
-<g class="a" stroke="var(--cat)" stroke-width="6" stroke-linecap="round"><path d="M18 36 v14"/><path d="M26 37 v13"/><path d="M44 37 v13"/><path d="M52 36 v14"/></g>
-<g class="b" stroke="var(--cat)" stroke-width="6" stroke-linecap="round"><path d="M18 36 l-5 13"/><path d="M26 37 l5 12"/><path d="M44 37 l-5 12"/><path d="M52 36 l5 13"/></g>
-<path d="M52 16 L50 2 L60 10 Z M68 16 L72 2 L62 10 Z" fill="var(--cat)"/>
-<path d="M53 13 L52 6 L57 10 Z M67 13 L69 6 L64 10 Z" fill="#f4a7a0"/>
-<circle cx="60" cy="20" r="12" fill="var(--cat)"/>
-<path d="M56 19 q2 -2 4 0 M63 19 q2 -2 4 0" stroke="#ffe0b0" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-<circle cx="66" cy="24" r="2.5" fill="#f4a7a0" opacity=".7"/>
-<path d="M70 24 l7 -1 M70 26 l7 1" stroke="#fff" stroke-width=".9" opacity=".7"/>
+<div id="walker" class="walker" aria-hidden="true"><svg viewBox="0 0 80 60">
+<path d="M16 38 C4 34 3 18 12 15" stroke="var(--wo)" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+<path d="M16 38 C4 34 3 18 12 15" stroke="var(--wc)" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g class="a" stroke-linecap="round"><g stroke="var(--wo)" stroke-width="8.5"><path d="M20 44 v9"/><path d="M28 45 v8"/><path d="M38 45 v8"/><path d="M46 44 v9"/></g><g stroke="var(--wc)" stroke-width="5"><path d="M20 44 v9"/><path d="M28 45 v8"/><path d="M38 45 v8"/><path d="M46 44 v9"/></g></g>
+<g class="b" stroke-linecap="round"><g stroke="var(--wo)" stroke-width="8.5"><path d="M20 44 l-4 8"/><path d="M28 45 l4 7"/><path d="M38 45 l-4 7"/><path d="M46 44 l4 8"/></g><g stroke="var(--wc)" stroke-width="5"><path d="M20 44 l-4 8"/><path d="M28 45 l4 7"/><path d="M38 45 l-4 7"/><path d="M46 44 l4 8"/></g></g>
+<ellipse cx="33" cy="39" rx="19" ry="11" fill="var(--wc)" stroke="var(--wo)" stroke-width="1.8"/>
+<path d="M45 20 L43 5 Q43 3 45 4 L56 13 Z M71 20 L73 5 Q73 3 71 4 L60 13 Z" fill="var(--wc)" stroke="var(--wo)" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M46 16 L45 8 L52 13 Z M70 16 L71 8 L64 13 Z" fill="#f6b1aa"/>
+<circle cx="58" cy="27" r="15" fill="var(--wc)" stroke="var(--wo)" stroke-width="1.8"/>
+<path d="M45 21 Q49 13 58 12 Q54 20 47 27 Z" fill="var(--wp,none)"/>
+<circle cx="53" cy="27" r="2.6" fill="#3b2a2c"/><circle cx="64" cy="27" r="2.6" fill="#3b2a2c"/>
+<circle cx="53.9" cy="26" r=".9" fill="#fff"/><circle cx="64.9" cy="26" r=".9" fill="#fff"/>
+<circle cx="49" cy="32" r="2.8" fill="#f6b1aa" opacity=".8"/><circle cx="68" cy="32" r="2.8" fill="#f6b1aa" opacity=".8"/>
+<path d="M57 30.5 h3 l-1.5 1.6 z" fill="#e57a74"/>
+<path d="M58.5 32 q-1.5 2.4 -3.4 1.2 M58.5 32 q1.5 2.4 3.4 1.2" stroke="#7a5a5c" stroke-width="1" fill="none" stroke-linecap="round"/>
 </svg></div>
 
 <script>
@@ -329,12 +338,12 @@ coffeeroad:{name:"コーヒー ロード",tag:"パフェが豊富",area:"南口 
 dope:{name:"不純喫茶ドープ 中野店",tag:"レトロで写真映え",area:"北口 徒歩7分",sun:"12:00–21:00",band:"店内で確認",yen:0,pic:"soda",b:"persian",catch:"昭和レトロな内装が可愛い「不純喫茶」",point:"26席・全席禁煙で、ひとりでも入りやすいと評判。チョコレートパフェと青いクリームソーダが名物です。",menu:[["チョコレートパフェ","店内で確認","名物",1],["クリームソーダ（ブルーハワイ）","店内で確認","名物"]],note:"夜はバー営業で音楽が流れることも。静かに過ごすなら早めの時間に",q:"不純喫茶ドープ 中野店",url:"https://tabelog.com/tokyo/A1319/A131902/13249445/",score:"3.41"}
 };
 const SLOTS=[
-{id:"first",tm:"11:15〜 前半は軽く",h:"1軒目の選択肢",intro:"本命は南口の三河屋。気分で選べるよう、昼から開いている軽めのお店を並べました。カードは横にスワイプして見られます。",ids:["mikawaya","tachizushi","brick","kandaya"]},
-{id:"second",tm:"13:00〜 じっくりビール",h:"2軒目",intro:"ぜひ行きたい中野ビール工房へ。開店の13時に合わせて入ります。満席だったときの代わりも横に並べています。",ids:["biru","uono","toriyasu"]},
-{id:"third",tm:"16:00〜 餃子で締め",h:"3軒目",intro:"ぜひ行きたい中野餃子 やまよしへ。開店の16時に合わせて入ります。満席だったときの代わりも横に並べています。",ids:["yamayoshi","kogumaya","minmin"]},
-{id:"cafe",tm:"17:00〜 甘いものとコーヒー",h:"締めのカフェ",intro:"ノンアルと甘いもので落ち着けるお店。ぜんぶ全席禁煙です。日曜は18時台に閉まるお店が多いので、閉店時刻を見て選んでください。",ids:["sakakoshi","alicence","muto","gmc","nobel","coffeeroad","dope"],cafe:1}
+{id:"first",tm:"前半は軽く",h:"1軒目の選択肢",intro:"本命は南口の三河屋。気分で選べるよう、昼から開いている軽めのお店を並べました。カードは横にスワイプして見られます。",ids:["mikawaya","tachizushi","brick","kandaya"]},
+{id:"second",tm:"じっくりビール",h:"2軒目",intro:"ぜひ行きたい中野ビール工房へ。日曜は13時に開くお店です。満席だったときの代わりも横に並べています。",ids:["biru","uono","toriyasu"]},
+{id:"third",tm:"餃子で締め",h:"3軒目",intro:"ぜひ行きたい中野餃子 やまよしへ。日曜は16時に開くお店です。満席だったときの代わりも横に並べています。",ids:["yamayoshi","kogumaya","minmin"]},
+{id:"cafe",tm:"甘いものとコーヒー",h:"締めのカフェ",intro:"ノンアルと甘いもので落ち着けるお店。ぜんぶ全席禁煙です。日曜は18時台に閉まるお店が多いので、閉店時刻を見て選んでください。",ids:["sakakoshi","alicence","muto","gmc","nobel","coffeeroad","dope"],cafe:1}
 ];
-const ROUTE=[["11:15","mikawaya","南口","ちらし寿司と瓶ビールで軽く乾杯"],["13:00","biru","北口","開店に合わせて入り、クラフトビールを飲み比べ"],["16:00","yamayoshi","北口","開店に合わせて、月替わりの餃子とプレモル"],["17:00〜","sakakoshi","北口","ブロードウェイ2Fで甘いものとコーヒー。18:30閉店なので、長居するならグッドモーニングカフェ（22時まで）"]];
+const ROUTE=[["12:00","","中野駅","集合したら、ぶらぶら歩いて1軒目へ"],["1軒目","mikawaya","南口","ちらし寿司と瓶ビールで軽く乾杯"],["2軒目","biru","北口","クラフトビールを飲み比べてゆっくり（13時に開くお店）"],["3軒目","yamayoshi","北口","月替わりの餃子とプレモル（16時に開くお店）"],["カフェ","sakakoshi","北口","ブロードウェイ2Fで甘いものとコーヒー。18:30に閉まるので、遅くなったらグッドモーニングカフェ（22時まで）"]];
 const CLOSE=[["さかこし珈琲店",18.5],["エーライセンス",18.5],["MUTO",19],["ノーベル",18],["コーヒー ロード",18],["不純喫茶ドープ",21],["グッドモーニングカフェ",22]];
 const SKIP=[["第二力酒蔵","日曜定休","豊洲直送の魚の老舗。月〜土の14時から"],["やきや 中野店","日曜定休","名物イカ刺しの立ち飲み。月〜土の16時から"],["もつやき 石松","日曜は営業なし","月・火・金・土の16時から"],["四文屋 中野北口店","日曜の開店時刻が未確認","やきとんと梅割り"],["トトト","予約が埋まりがち","ピザ屋。11:30から開くが予算高め。夜に予約して別日に"],["ハカタスタンダード 中野","日曜は14時から","博多系の居酒屋"],["雛家","日曜は15時から","一軒家で個室が多い居酒屋"],["酒パチパチ","日曜の営業が未確認","日本酒と海鮮。1階は立ち飲み"],["attic room NAKANO","全席喫煙可","ソファー席の隠れ家カフェ。夜23:30まで"],["絵夢","日曜は17時閉店","ブロードウェイ2Fの古い喫茶店"],["珈琲ヨシノ","日曜の営業が未確認","北口ビル4Fの静かな喫茶"]];
 
@@ -387,7 +396,7 @@ ${s.note?`<p class="note">${esc(s.note)}</p>`:""}
 
 const hm=h=>Math.floor(h)+":"+(h%1?"30":"00");
 const pos=h=>((h-15)/(22-15)*100).toFixed(1)+"%";
-const closeBars=()=>`<div class="close" aria-label="日曜の閉店時刻"><div><span></span><span class="ax">15時から何時まで開いているか（線は17時）</span></div>${CLOSE.map(c=>`<div><span>${esc(c[0])}</span><span class="bar" style="--now:${pos(17)}"><i style="width:${pos(c[1])}">${hm(c[1])}</i></span></div>`).join("")}</div>`;
+const closeBars=()=>`<div class="close" aria-label="日曜の閉店時刻"><div><span></span><span class="ax">日曜は何時まで開いているか</span></div>${CLOSE.map(c=>`<div><span>${esc(c[0])}</span><span class="bar" style="--now:${pos(17)}"><i style="width:${pos(c[1])}">${hm(c[1])}</i></span></div>`).join("")}</div>`;
 
 document.getElementById("slots").innerHTML=SLOTS.map(t=>`<section class="band slot${t.cafe?" cafe":""}" id="${t.id}"><div class="wrap">
 <div class="shead"><div><span class="tm">${esc(t.tm)}</span><h2>${esc(t.h)}</h2></div>${t.ids.length>1?`<div class="nav2"><button type="button" id="prev-${t.id}" data-rail="${t.id}" data-dir="-1" aria-label="前のお店">‹</button><button type="button" id="next-${t.id}" data-rail="${t.id}" data-dir="1" aria-label="次のお店">›</button></div>`:""}</div>
@@ -397,7 +406,7 @@ ${t.cafe?closeBars():""}
 <p class="count">${t.ids.length}軒</p>
 </div></section>`).join("");
 
-document.getElementById("routeList").innerHTML=ROUTE.map(r=>`<li><span class="t">${esc(r[0])}</span><span class="dot"><svg aria-hidden="true"><use href="#paw"/></svg></span><div class="body"><a href="#${r[1]}">${esc(S[r[1]].name)}</a><span class="ex${S[r[1]].hot?" hot":""}">${esc(S[r[1]].hot||r[2])}</span><p>${esc(r[3])}</p></div></li>`).join("");
+document.getElementById("routeList").innerHTML=ROUTE.map(r=>{const s=S[r[1]];return `<li><span class="t">${esc(r[0])}</span><span class="dot"><svg aria-hidden="true"><use href="#paw"/></svg></span><div class="body">${s?`<a href="#${r[1]}">${esc(s.name)}</a><span class="ex${s.hot?" hot":""}">${esc(s.hot||r[2])}</span>`:`<b class="meet">${esc(r[2])}に集合</b>`}<p>${esc(r[3])}</p></div></li>`}).join("");
 document.getElementById("skipList").innerHTML=SKIP.map(s=>`<li><b>${esc(s[0])}</b><em>${esc(s[1])}</em><br><span>${esc(s[2])}</span></li>`).join("");
 
 const slide=(id,dir)=>{const r=document.getElementById("rail-"+id);const c=r.querySelector(".card");r.scrollBy({left:dir*(c.offsetWidth+18),behavior:"smooth"})};
@@ -412,11 +421,13 @@ document.addEventListener("keydown",e=>{const r=e.target.closest&&e.target.close
 document.getElementById("routeList").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const c=document.getElementById(a.getAttribute("href").slice(1));if(!c)return;e.preventDefault();c.closest("section").scrollIntoView({behavior:"smooth"});const r=c.closest(".rail");r.scrollTo({left:c.offsetLeft-r.offsetLeft,behavior:"smooth"})});
 
 /* paw stamp on tap */
+const PAWC=["#de4a3f","#f48fb1","#f2a65a","#ffca28","#7cb342","#4fc3f7","#5c6bc0","#8d6e63","#ff8a80","#26a69a"];
 document.addEventListener("pointerdown",e=>{
 if(e.button>0)return;
 const p=document.createElement("span");
 p.className="paw";
-p.style.left=e.pageX+"px";p.style.top=e.pageY+"px";
+const sz=Math.round(24+Math.random()*48);
+p.style.cssText=`left:${e.pageX}px;top:${e.pageY}px;width:${sz}px;height:${sz}px;margin:${-sz/2}px 0 0 ${-sz/2}px;color:${PAWC[Math.floor(Math.random()*PAWC.length)]}`;
 p.style.setProperty("--r",(Math.random()*60-30).toFixed(0)+"deg");
 p.innerHTML='<svg viewBox="0 0 32 32"><use href="#paw"/></svg>';
 document.body.appendChild(p);
@@ -425,15 +436,52 @@ setTimeout(()=>p.remove(),2400);
 
 /* walking cat */
 const walker=document.getElementById("walker");
-let lastY=scrollY,acc=0,ticking=false;
+const tpl=walker.innerHTML;
+const CATC=["#f2a65a","#e9c08a","#c6c9cd","#fffaf6","#b3bdd0","#d9b48a","#f7d9c4","#e6b473"];
+let pals=[],lastY=scrollY,acc=0,ticking=false,goLeft=false,x=0;
+const place=p=>{const px=Math.min(innerWidth-40,Math.max(0,goLeft?x+p.off:x-p.off));p.el.style.transform=`translateX(${px.toFixed(1)}px)`;p.el.classList.toggle("l",goLeft)};
+const spawn=()=>{
+const el=document.createElement("div");
+el.className="walker new"+(Math.random()<.5?" kit":"")+(Math.random()<.5?" s":"");
+el.setAttribute("aria-hidden","true");
+el.style.setProperty("--wc",CATC[Math.floor(Math.random()*CATC.length)]);
+if(Math.random()<.4)el.style.setProperty("--wp",["#f2a65a","#3b2a2c","#8c8c8c"][Math.floor(Math.random()*3)]);
+el.innerHTML=tpl;
+document.body.appendChild(el);
+const p={el,off:56+Math.random()*60+pals.length*58,life:30+Math.floor(Math.random()*50)};
+pals.push(p);place(p);
+requestAnimationFrame(()=>el.classList.remove("new"));
+};
+const step=()=>{
+walker.classList.toggle("s");
+pals.forEach(p=>{p.el.classList.toggle("s");if(--p.life===0){p.el.classList.add("bye");setTimeout(()=>p.el.remove(),700)}});
+pals=pals.filter(p=>p.life>0);
+if(pals.length<2&&Math.random()<.05)spawn();
+};
+/* highlight the section now on screen in the top tabs */
+const nav=document.querySelector("nav.scroll");
+const navA=[...nav.querySelectorAll("a")];
+const secs=navA.map(a=>document.getElementById(a.getAttribute("href").slice(1)));
+let curNav=-2;
+const markNav=()=>{
+let cur=-1;
+secs.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=nav.offsetHeight+40)cur=i});
+if(cur===curNav)return;
+curNav=cur;
+navA.forEach((a,i)=>{a.classList.toggle("on",i===cur);if(i===cur)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+if(cur>=0){const a=navA[cur];nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:"smooth"})}
+};
 const walk=()=>{
 ticking=false;
 const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
 const prog=max>0?Math.min(1,Math.max(0,y/max)):0;
-walker.style.transform=`translateX(${(prog*(innerWidth-66)).toFixed(1)}px)`;
+x=prog*(innerWidth-72);
+walker.style.transform=`translateX(${x.toFixed(1)}px)`;
 const d=y-lastY;
-if(d){walker.classList.toggle("l",d<0);acc+=Math.abs(d);if(acc>26){acc=0;walker.classList.toggle("s")}}
+if(d){goLeft=d<0;walker.classList.toggle("l",goLeft);acc+=Math.abs(d);if(acc>26){acc=0;step()}}
+pals.forEach(place);
 lastY=y;
+markNav();
 };
 addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(walk)}},{passive:true});
 addEventListener("resize",walk);
