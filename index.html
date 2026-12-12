@@ -174,8 +174,22 @@ footer p{margin:0 0 6px;max-width:46em}
 @keyframes step{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
 @keyframes wag{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
-.walker .zz{opacity:0;transition:opacity .4s}
+.walker .shut{opacity:0}
+.walker.rest .open{opacity:0}
+.walker.rest .shut{opacity:1}
+.walker .zz{position:absolute;bottom:40px;right:4px;display:flex;align-items:flex-end;gap:1px;color:#b8a9f0;font-weight:900;line-height:1;opacity:0;transition:opacity .4s}
+.walker.l .zz{right:auto;left:4px;flex-direction:row-reverse}
+.walker .zz i{font-style:normal;display:block}
+.walker .zz i:nth-child(1){font-size:14px}
+.walker .zz i:nth-child(2){font-size:19px;margin-bottom:7px}
+.walker .zz i:nth-child(3){font-size:26px;margin-bottom:15px}
 .walker.rest .zz{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+.walker.rest .zz i{animation:zfloat 2.4s ease-in-out infinite}
+.walker.rest .zz i:nth-child(2){animation-delay:.3s}
+.walker.rest .zz i:nth-child(3){animation-delay:.6s}
+@keyframes zfloat{0%,100%{transform:translateY(0);opacity:.55}50%{transform:translateY(-4px);opacity:1}}
+}
 @media(prefers-reduced-motion:reduce){.walker.go *{animation:none!important}}
 
 .ground{position:fixed;left:0;right:0;bottom:0;height:8px;background:var(--pink);z-index:19;pointer-events:none}
@@ -320,15 +334,15 @@ footer p{margin:0 0 6px;max-width:46em}
 <path d="M16 44 L20 4 L46 26 Z M84 44 L80 4 L54 26 Z" fill="currentColor"/>
 <path d="M24 16 L27 32 L38 25 Z M76 16 L73 32 L62 25 Z" fill="#f6aabb"/>
 <ellipse cx="50" cy="54" rx="39" ry="32" fill="currentColor"/>
-<ellipse cx="35" cy="51" rx="4.8" ry="6.2" fill="#2b2320"/><ellipse cx="65" cy="51" rx="4.8" ry="6.2" fill="#2b2320"/>
-<circle cx="36.6" cy="48.6" r="1.8" fill="#fff"/><circle cx="66.6" cy="48.6" r="1.8" fill="#fff"/>
+<g class="open"><ellipse cx="35" cy="51" rx="4.8" ry="6.2" fill="#2b2320"/><ellipse cx="65" cy="51" rx="4.8" ry="6.2" fill="#2b2320"/>
+<circle cx="36.6" cy="48.6" r="1.8" fill="#fff"/><circle cx="66.6" cy="48.6" r="1.8" fill="#fff"/></g>
+<path class="shut" d="M29 50 q6 6 12 0 M59 50 q6 6 12 0" stroke="#2b2320" stroke-width="3" fill="none" stroke-linecap="round"/>
 <path d="M46.5 61 h7 l-3.5 4z" fill="#ee7f98"/>
 <path d="M50 65 q-4 5 -9 2 M50 65 q4 5 9 2" stroke="#2b2320" stroke-width="2" fill="none" stroke-linecap="round"/>
 <path d="M8 57 h18 M10 66 l16 -4 M92 57 h-18 M90 66 l-16 -4" stroke="#2b2320" stroke-width="1.5" stroke-linecap="round" opacity=".45"/>
 <ellipse cx="25" cy="64" rx="6.5" ry="3.6" fill="#f6a0b4" opacity=".55"/><ellipse cx="75" cy="64" rx="6.5" ry="3.6" fill="#f6a0b4" opacity=".55"/>
 </svg>
-<text class="zz" x="96" y="8" font-size="12" font-weight="700" fill="#b8a9f0">z</text>
-</g></svg></div>
+</g></svg><span class="zz"><i>z</i><i>z</i><i>Z</i></span></div>
 
 <script>
 {
